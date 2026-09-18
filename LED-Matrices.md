@@ -1,95 +1,110 @@
 # LED Matrices
 
-Matrix panels are documented separately from controller boards. A panel being listed here does not mean that it has been tested with every controller.
+This page catalogs display hardware independently from controller boards. A matrix appearing here does **not** imply compatibility with every controller.
 
-For complete tested combinations, see [[Tested Combinations]].
+For complete hardware combinations actually exercised, see [[Tested Combinations]].
 
 ---
 
-## 64x64 RGB HUB75 panel
+## 64x64 RGB HUB75 panel - SMD2121 black lamps
 
-> **Project status:** Qualified display class on the current 0.9 platform
+![64x64 HUB75 SMD2121 panel, front and rear](images/hub75-64x64-smd2121.jpg)
 
-**Photo**  
-_Add a photograph of the exact 64x64 HUB75 panel used for qualification._
+> **Project status:** Qualified display / primary 0.9 matrix
 
-### Qualified panel characteristics
+This is the physical HUB75 panel used for the main 0.9 development and qualification work.
 
-The physical panel used during the 0.9 development/qualification is a 64x64 HUB75 RGB panel.
+### Panel characteristics
 
 | Item | Value |
 |---|---|
-| Resolution | 64 x 64 |
+| Resolution | 64 x 64 pixels |
+| LED package | SMD2121 black lamps |
 | Interface | HUB75 RGB |
-| Driver model | WLED native HUB75 backend |
-| Logical iDotMatrix profiles exercised | 16x16, 32x32, 64x64 |
-| 16 -> 64 mapping | 4x nearest-neighbour upscale |
-| 32 -> 64 mapping | 2x nearest-neighbour upscale |
-| 64 -> 64 mapping | Native |
-| Status | Qualified with MatrixPortal S3 |
+| Pixel pitch | 3 mm |
+| Physical size | 192 x 192 mm |
+| Scan mode | 1/32 scan, constant-current drive |
+| Nominal brightness | >= 600 cd/m2 |
+| Viewing angle | approximately 140 degrees horizontal / 140 degrees vertical |
+| Mask | No mask |
+| WLED output backend | Native HUB75 backend |
+| Primary tested controller | Adafruit MatrixPortal S3 |
 
-If the exact panel vendor, pitch, scan mode and electrical ratings are known, record them here for the particular panel revision rather than assuming that every 64x64 HUB75 panel is electrically identical.
+### iDotMatrix resolution mapping
+
+The 64x64 panel is also used to exercise lower logical iDotMatrix profiles through the normal scaling layer.
+
+| Logical canvas | Physical output | Mapping |
+|---:|---:|---|
+| 16x16 | 64x64 | 4x nearest-neighbour upscale |
+| 32x32 | 64x64 | 2x nearest-neighbour upscale |
+| 64x64 | 64x64 | Native 1:1 |
+
+This distinction is important: a logical 32x32 profile tested on the 64x64 panel validates the renderer/scaler path, but it is not the same as qualifying a physical 32x32 HUB75 panel.
+
+### Power note
+
+HUB75 panels can draw substantial current depending on brightness and displayed content. Use a properly sized 5 V supply and wiring appropriate for the panel. For larger or chained displays, do not rely on USB-C power alone.
 
 ---
 
 ## 32x32 RGB matrix
 
-> **Project status:** Simulated / physical validation pending
+> **Project status:** Software path simulated; exact physical panel not yet qualified
 
-**Photo**  
-_Add an image once an exact panel is selected and physically tested._
+The 32x32 logical rendering path is implemented and has been visually exercised through the 64x64 scaler. A dedicated physical 32x32 panel has not yet received the same qualification level as the 64x64 panel.
 
-### Current project status
+When one is tested, document the exact panel rather than assuming that all 32x32 HUB75 panels share the same scan mode and electrical requirements.
 
-The 32x32 logical rendering path is implemented and has been exercised through the 64x64 output scaler. A dedicated physical 32x32 panel has not yet received the same qualification level as the 64x64 target.
+Record at least:
 
-When a physical panel is tested, record:
-
-- exact panel/vendor;
-- interface;
-- pitch;
+- photograph and vendor/product code;
+- LED package;
+- physical resolution;
+- pitch and dimensions;
 - scan mode;
 - voltage/current requirements;
-- WLED mapping;
+- HUB75 pin/address configuration;
 - tested controller;
-- results for TEXT/GIF/Clock/Carousel/Preset.
+- WLED environment;
+- results for TEXT, GIF, Clock, Alarm, Program, Preset and Carousel.
 
 ---
 
 ## 16x16 digital matrix
 
-> **Project status:** Qualified legacy display class
+> **Project status:** Qualified legacy display class; exact panel entry to be completed
 
-**Photo**  
-_Add a photograph of the exact 16x16 matrix used with the ESP32/C3 qualification hardware._
-
-### Main characteristics
+The 16x16 matrix is the original iDotMatrix-compatible display generation used by the legacy ESP32 and ESP32-C3 paths.
 
 | Item | Value |
 |---|---|
 | Resolution | 16 x 16 |
-| Project role | Original / legacy iDotMatrix-compatible display size |
 | Logical profile | 16x16 |
-| Status | Qualified on the legacy ESP32 and ESP32-C3 paths |
+| Project role | Original / legacy display generation |
+| Qualified controllers | Legacy ESP32 and ESP32-C3 paths |
 
-The exact electrical interface, LED type and wiring should be documented per physical panel rather than inferred from resolution alone.
+The exact LED technology, electrical interface and physical panel model should be added once the specific matrix used for qualification is documented.
 
 ---
 
 ## Adding a new matrix
 
-A useful matrix entry should include:
+Please report both successful and unsuccessful tests. HUB75 panels with the same nominal resolution can differ in scan mode, address-line wiring, driver ICs and power requirements.
 
-1. photograph;
+A useful matrix entry includes:
+
+1. front and rear photographs;
 2. vendor/product code if known;
-3. physical resolution;
-4. interface (HUB75, addressable digital LEDs, etc.);
-5. pixel pitch and dimensions;
-6. scan mode for HUB75 panels;
-7. voltage/current requirements;
-8. WLED output backend;
-9. tested controllers;
-10. iDotMatrix logical profiles tested;
-11. visual/mapping issues, if any.
+3. LED package/type;
+4. physical resolution;
+5. interface;
+6. pixel pitch and dimensions;
+7. scan mode;
+8. voltage/current requirements;
+9. WLED output backend;
+10. controller board used;
+11. logical iDotMatrix profiles tested;
+12. visual, mapping, refresh or color issues.
 
-Please report new panels through [[Hardware Compatibility Report]].
+Use [[Hardware Compatibility Report]] to submit a new result.

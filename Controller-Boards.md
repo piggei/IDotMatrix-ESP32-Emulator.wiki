@@ -1,68 +1,105 @@
 # Controller Boards
 
-This page describes controller boards independently from the LED matrix connected to them.
+This page catalogs controller boards independently from the LED matrix connected to them.
 
-The support level shown here refers to the board itself. For complete tested board + display combinations, see [[Tested Combinations]].
+A board appearing here means that its hardware characteristics are documented. Compatibility with a particular panel is recorded separately in [[Tested Combinations]].
 
 ---
 
 ## Adafruit MatrixPortal S3
 
+![Adafruit MatrixPortal S3](images/adafruit-matrixportal-s3.jpg)
+
 > **Project status:** Qualified controller / primary 0.9 platform
 
-**Photo**  
-_Add an official or project photograph of the exact MatrixPortal S3 revision used for qualification._
+The **Adafruit MatrixPortal S3** is a plug-and-play ESP32-S3 controller designed specifically for HUB75 RGB LED matrices. It connects directly to compatible HUB75 panels and includes the matrix interface and level-shifting hardware on the board.
 
 ### Main characteristics
 
 | Item | Value |
 |---|---|
-| MCU | ESP32-S3 |
-| Flash | 8 MB on the qualified board |
-| PSRAM | 2 MB on the qualified board |
+| MCU | Espressif ESP32-S3 |
+| CPU | Dual-core ESP32-S3 |
+| Flash | 8 MB |
+| PSRAM | 2 MB |
 | Wireless | 2.4 GHz Wi-Fi + Bluetooth LE |
-| Matrix interface | Native HUB75 connector / MatrixPortal pinout |
-| Primary WLED use | Native HUB75 backend |
-| Qualified WLED baseline | WLED 0.17.0-devV5, commit `06ae26db67107cb3f6a3d107a92340035991a063` |
-| Project role | Primary controller for the 0.9 hardware generation |
+| USB | Native USB Type-C |
+| Matrix interface | Direct HUB75 connection, plus 2x8 IDC connector |
+| Matrix sizes advertised by the board vendor | HUB75 panels from 16x32 through 64x64 |
+| Address E support | Dedicated jumper for 64x64 matrices; Adafruit defaults to pin 8 |
+| Expansion | STEMMA QT I2C, JST 3-pin analog/GPIO, GPIO breakout |
+| Onboard sensors | LIS3DH accelerometer |
+| User controls | Two user buttons + reset button |
+| Indicators | NeoPixel, red LED, 3 V and 5 V power indicators |
+| Dimensions | 63.6 x 44.3 x 20.0 mm |
+| Weight | 18.6 g |
 
-### iDotMatrix notes
+### Why it is useful for iDotMatrix
 
-- Preferred platform for native 64x64 HUB75 output.
-- PSRAM is used by the large GIF/TEXT paths when available.
-- Logical 16x16, 32x32 and 64x64 iDotMatrix profiles can be mapped to the physical WLED matrix.
-- The 0.9 profile retains the upstream MatrixPortal WLED OTA/partition policy.
+- The ESP32-S3 provides Wi-Fi and BLE on the same MCU used by WLED and the iDotMatrix compatibility layer.
+- 2 MB of PSRAM is particularly useful for large GIF and 64-pixel TEXT paths.
+- The HUB75 connector and onboard level shifting avoid a separate matrix adapter board for the qualified setup.
+- The S3 parallel-output capabilities are well suited to matrix refresh while WLED handles networking and application logic.
+- The board can be powered by USB-C for small setups; larger matrices should use an appropriately sized external 5 V supply.
 
-See [[Build Profiles]] for the exact environment.
+### Current project qualification
+
+| Item | Value |
+|---|---|
+| WLED environment | `adafruit_matrixportal_esp32s3_idotmatrix_64x64` |
+| Qualified WLED baseline | WLED 0.17.0-devV5 |
+| Qualified WLED commit | `06ae26db67107cb3f6a3d107a92340035991a063` |
+| Primary qualified display | 64x64 HUB75 RGB panel |
+| Project role | Primary controller for iDotMatrix WLED Usermod 0.9 |
+
+See [[Build Profiles]] and [[Tested Combinations]] for the firmware and display combinations actually tested.
 
 ---
 
-## ESP32-C3 4 MB reference target
+## ESP32-C3 SuperMini
+
+![ESP32-C3 SuperMini](images/esp32-c3-supermini.jpg)
 
 > **Project status:** Qualified legacy controller
 
-**Photo**  
-_Add the photograph of the exact ESP32-C3 development board used in the project once its board model / PCB revision is recorded._
-
-The current repository documents a qualified **ESP32-C3 4 MB** path, but the carrier-board model is not encoded in the project metadata. The MCU/profile must therefore not be confused with a claim that every ESP32-C3 development board has the same pinout.
+The **ESP32-C3 SuperMini** is a very small ESP32-C3 development board used by the project for the legacy 16x16 hardware path.
 
 ### Main characteristics
 
 | Item | Value |
 |---|---|
-| MCU | ESP32-C3 |
-| Flash | 4 MB on the qualified target |
-| PSRAM | Not required by the qualified 16x16 path |
-| Wireless | 2.4 GHz Wi-Fi + Bluetooth LE |
-| WLED output path | Shared-RMT / IDF5 qualified path |
-| Qualified WLED baseline | commit `d55037f7510541eddc390c8f3d01afc5787aa44a` |
-| Project role | Legacy 16x16 hardware line |
+| MCU | ESP32-C3FN4 |
+| CPU | 32-bit RISC-V single core, up to 160 MHz |
+| Flash | 4 MB |
+| SRAM | 400 KB |
+| ROM | 384 KB |
+| Wi-Fi | IEEE 802.11 b/g/n, 2.4 GHz |
+| Bluetooth | Bluetooth 5 LE |
+| GPIO | 11 digital GPIO / PWM-capable pins |
+| ADC | 4 analog inputs |
+| Serial interfaces | I2C, SPI, UART |
+| Buttons | RESET + BOOT |
+| Onboard LED | Blue LED on GPIO8 |
+| Approx. board size | 22.52 x 18 mm |
+| Deep-sleep figure from vendor listing | approximately 43 uA |
 
 ### iDotMatrix notes
 
-- Hardware-qualified with the 16x16 logical/display generation.
-- An optional AudioReactive build profile is available.
-- A directly driven 5 V active buzzer was found too weak on the tested C3 GPIO path; use an external transistor/MOSFET driver when required.
+- Used by the project as the compact ESP32-C3 / 16x16 reference board.
+- No PSRAM is required for the qualified legacy 16x16 path.
+- An AudioReactive build profile is available.
+- The project burn/soak investigation on this hardware did not identify a firmware stability problem; an observed power-off was ultimately traced to an external Home Assistant light command.
+- A directly driven 5 V active buzzer was found too weak on the tested GPIO path; an external transistor/MOSFET driver is recommended when a buzzer is required.
+
+### Current project qualification
+
+| Item | Value |
+|---|---|
+| Flash | 4 MB |
+| Primary display generation | 16x16 |
+| WLED output path | Shared-RMT / IDF5 qualified path |
+| Historical qualified WLED commit | `d55037f7510541eddc390c8f3d01afc5787aa44a` |
+| Project role | Legacy compact controller |
 
 ---
 
@@ -70,10 +107,7 @@ The current repository documents a qualified **ESP32-C3 4 MB** path, but the car
 
 > **Project status:** Qualified legacy controller
 
-**Photo**  
-_Add the exact board photograph when the carrier-board model used for historical qualification is documented._
-
-### Main characteristics
+The classic ESP32 4 MB target represents the original WLED/iDotMatrix development line. The exact carrier-board photograph and revision should be added when the historical board is positively identified.
 
 | Item | Value |
 |---|---|
@@ -81,62 +115,47 @@ _Add the exact board photograph when the carrier-board model used for historical
 | Flash | 4 MB qualification baseline |
 | PSRAM | Not required by the qualified path |
 | Wireless | 2.4 GHz Wi-Fi + Bluetooth |
-| WLED baseline | WLED 16.0.1 historical qualification |
+| Historical WLED baseline | WLED 16.0.1 |
 | Project role | Original / legacy 16x16 WLED target |
-
-### iDotMatrix notes
-
-This remains a historical supported baseline. New 0.9 development is centered on ESP32-S3/MatrixPortal hardware.
 
 ---
 
 ## Heltec boards
 
-> **Project status:** Model-specific entry pending
+> **Project status:** Exact model pending
 
-**Photo**  
-_Add the exact Heltec board photograph after the model is identified._
+Heltec produces many ESP32-family boards with different MCUs, flash/PSRAM configurations, displays, GPIO assignments and power circuits. The Wiki therefore does **not** treat “Heltec” as one generic board.
 
-Heltec produces multiple ESP32-family boards with substantially different:
+When the exact board used by the project is identified, add it as a dedicated entry with:
 
-- MCU generations;
-- flash / PSRAM configurations;
-- onboard displays;
-- GPIO assignments;
-- USB interfaces;
-- power circuitry.
-
-For that reason, the Wiki must **not** describe “Heltec” as one generic supported board.
-
-When a Heltec target is added, create a dedicated subsection using the exact commercial model and, when relevant, hardware revision. Record:
-
-- exact model;
+- exact commercial model and hardware revision;
+- photograph;
 - MCU;
-- flash / PSRAM;
-- WLED environment used;
-- matrix interface/pinout;
-- BLE result;
-- display result;
-- any board-specific limitations.
-
-Community tests are welcome; see [[Hardware Compatibility Report]].
+- flash and PSRAM;
+- USB and wireless capabilities;
+- useful connectors and GPIO;
+- WLED environment;
+- iDotMatrix test status;
+- board-specific limitations.
 
 ---
 
-## Adding a new board
+## Adding a new controller board
 
-Please do not add only a chip family name such as “ESP32-S3”. Whenever possible identify the actual development board or controller PCB.
+Community hardware reports are welcome. Please identify the actual board rather than only the MCU family whenever possible.
 
-A useful board entry contains:
+A useful report includes:
 
-1. exact product/model name;
-2. photo or official product image;
+1. exact product/model and hardware revision;
+2. photograph or product link;
 3. MCU;
-4. flash;
-5. PSRAM;
-6. wireless features;
-7. matrix/output connectors;
-8. relevant GPIO/power constraints;
-9. WLED profile/environment;
-10. iDotMatrix support status;
-11. link to one or more entries in [[Tested Combinations]].
+4. flash and PSRAM;
+5. wireless features;
+6. matrix/output connectors;
+7. relevant GPIO and power constraints;
+8. WLED version and environment;
+9. display used;
+10. which iDotMatrix functions were tested;
+11. any failures, workarounds or limitations.
+
+Use [[Hardware Compatibility Report]] so results can later be promoted to [[Tested Combinations]].
