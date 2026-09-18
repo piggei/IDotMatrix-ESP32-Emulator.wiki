@@ -1,5 +1,3 @@
-# Display and Resolution Model
-
 The 0.9 renderer separates the **logical iDotMatrix screen profile** from the **physical WLED matrix**.
 
 ## Logical profiles

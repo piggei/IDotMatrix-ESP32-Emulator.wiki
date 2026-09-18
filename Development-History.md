@@ -1,5 +1,3 @@
-# Development History
-
 ## 0.8.x — stable 16x16 foundation
 
 The 0.8 line established the stable BLE compatibility layer on classic ESP32 and ESP32-C3 16x16 targets, including media handling, automation, AudioReactive integration and the persistent Carousel model.

@@ -1,5 +1,3 @@
-# Getting Started
-
 This page describes the primary **0.9.0 MatrixPortal S3 / HUB75 64x64** installation path.
 
 ## Reference hardware

@@ -1,5 +1,3 @@
-# Tested Combinations
-
 This page records **complete hardware combinations that were actually exercised**. It is intentionally separate from the component catalog.
 
 A controller or matrix can appear in [[Controller Boards]] or [[LED Matrices]] without implying that every pairing has been tested.

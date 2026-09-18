@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## The official app connects but content does not appear
 
 Check that:

@@ -1,5 +1,3 @@
-# Protocol Reference
-
 This page summarizes the protocol subset implemented by iDotMatrix WLED Usermod 0.9.0. It documents confirmed behavior and WLED integration decisions; it is not intended to claim that every command of every original device is known.
 
 ## Device information

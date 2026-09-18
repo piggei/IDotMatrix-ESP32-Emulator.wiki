@@ -1,5 +1,3 @@
-# Controller Boards
-
 This page catalogs controller boards independently from the LED matrix connected to them.
 
 A board appearing here means that its hardware characteristics are documented. Compatibility with a particular panel is recorded separately in [[Tested Combinations]].

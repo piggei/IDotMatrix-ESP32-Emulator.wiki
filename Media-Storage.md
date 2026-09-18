@@ -1,5 +1,3 @@
-# Media Storage
-
 The Usermod uses WLED's LittleFS for persistent or staged media while keeping file ownership scoped to iDotMatrix-managed namespaces.
 
 ## Carousel

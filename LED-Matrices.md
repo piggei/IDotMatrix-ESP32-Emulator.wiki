@@ -1,5 +1,3 @@
-# LED Matrices
-
 This page catalogs display hardware independently from controller boards. A matrix appearing here does **not** imply compatibility with every controller.
 
 For complete hardware combinations actually exercised, see [[Tested Combinations]].

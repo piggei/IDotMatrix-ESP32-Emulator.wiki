@@ -1,5 +1,3 @@
-# BLE Protocol Overview
-
 The Usermod emulates the observed BLE interface used by iDotMatrix devices while mapping accepted commands into WLED.
 
 ## GATT services

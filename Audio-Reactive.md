@@ -1,5 +1,3 @@
-# Audio Reactive
-
 The project supports both the original phone/BLE Audio/Rhythm stream and optional local data from WLED AudioReactive.
 
 ## Two renderer families

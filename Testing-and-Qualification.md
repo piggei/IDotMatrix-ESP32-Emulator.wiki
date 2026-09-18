@@ -1,5 +1,3 @@
-# Testing and Qualification
-
 The project uses multiple validation layers.
 
 ## Host regression suite

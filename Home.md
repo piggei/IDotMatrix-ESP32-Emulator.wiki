@@ -1,5 +1,3 @@
-# iDotMatrix WLED Usermod Wiki
-
 Welcome to the documentation for **iDotMatrix WLED Usermod 0.9.0**.
 
 The project implements an iDotMatrix-compatible BLE layer on top of WLED. The official iDotMatrix mobile application can control supported WLED hardware while WLED remains responsible for the physical LED output, 2D matrix mapping, networking, API integration, presets, playlists and native effects.

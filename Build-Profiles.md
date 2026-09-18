@@ -1,5 +1,3 @@
-# Build Profiles
-
 Build profiles combine two independent choices:
 
 1. the maximum logical iDotMatrix/media profile compiled into the Usermod;

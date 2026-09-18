@@ -1,5 +1,3 @@
-# Peripherals
-
 This page collects optional hardware used around the iDotMatrix/WLED system. Peripherals are documented separately from the controller and matrix because electrical requirements and support status can differ substantially.
 
 ---

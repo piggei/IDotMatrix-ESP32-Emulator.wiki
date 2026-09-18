@@ -1,5 +1,3 @@
-# Architecture
-
 The Usermod is designed as a compatibility layer, not as an alternative WLED display driver.
 
 ## High-level data flow

@@ -1,5 +1,3 @@
-# Hardware Compatibility Report
-
 Please use this template when reporting a new board, matrix, peripheral, or complete combination.
 
 **Successful and unsuccessful tests are both useful.**

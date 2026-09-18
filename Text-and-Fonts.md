@@ -1,5 +1,3 @@
-# Text and Fonts
-
 The official application sends glyph bitmaps; the Usermod does not substitute a local system font.
 
 ## Supported logical font sizes
