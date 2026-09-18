@@ -1,71 +1,110 @@
 # Hardware Compatibility Report
 
-Thank you for testing iDotMatrix WLED Usermod on additional hardware.
+Please use this template when reporting a new board, matrix, peripheral, or complete combination.
 
-Please open an issue in the project repository and copy the template below. Reports are welcome even when the result is **not successful**.
+**Successful and unsuccessful tests are both useful.**
 
-```text
-Title: Hardware compatibility report — <board> / <display>
+The goal is not merely to collect “works / does not work” reports, but to build a hardware catalog that can eventually distinguish controller limitations, matrix electrical requirements, WLED configuration issues and iDotMatrix-specific compatibility.
 
-Usermod release:
-Usermod build (if applicable):
+## Report type
 
-Board/controller:
-MCU:
-Flash size:
-PSRAM type/size:
+Choose one or more:
 
-Display type:
-Physical resolution:
-Panel/controller model (if known):
-Wiring/pinout profile:
+- [ ] New controller board
+- [ ] New LED matrix/panel
+- [ ] New peripheral
+- [ ] New complete board + matrix combination
+- [ ] Problem with already documented hardware
 
-WLED version:
-WLED commit SHA:
-PlatformIO environment:
-PlatformIO override/profile:
+## Controller board
 
-Configured iDotMatrix logical size: 16x16 / 32x32 / 64x64
+- Manufacturer:
+- Exact model:
+- PCB/hardware revision:
+- MCU:
+- Flash:
+- PSRAM:
+- Product link:
+- Photo/link to photo:
 
-BLE advertising: PASS / FAIL
-Official app connection: PASS / FAIL
-Power/brightness: PASS / FAIL / NOT TESTED
-Clock: PASS / FAIL / NOT TESTED
-Countdown/stopwatch/scoreboard: PASS / FAIL / NOT TESTED
-Static image: PASS / FAIL / NOT TESTED
-GIF: PASS / FAIL / NOT TESTED
-TEXT 16: PASS / FAIL / NOT TESTED
-TEXT 32: PASS / FAIL / NOT TESTED
-TEXT 64: PASS / FAIL / NOT TESTED
-Alarm: PASS / FAIL / NOT TESTED
-Program/Schedule: PASS / FAIL / NOT TESTED
-Preset: PASS / FAIL / NOT TESTED
-Carousel: PASS / FAIL / NOT TESTED
-Reset: PASS / FAIL / NOT TESTED
-Reboot/reconnect: PASS / FAIL / NOT TESTED
-Soak test: PASS / FAIL / NOT TESTED
+## LED matrix
 
-WLED native effects still work: YES / NO
+- Manufacturer:
+- Exact model/product code:
+- Resolution:
+- Interface:
+- Pixel pitch:
+- Physical dimensions:
+- Scan mode (HUB75):
+- Supply voltage:
+- Product link:
+- Photo/link to photo:
 
-Problems observed:
-<describe symptoms, logs and reproducible steps>
+## Optional peripherals
 
-Additional notes:
-<heap/PSRAM observations, unusual configuration, photos, logs, etc.>
+- Buzzer:
+- RTC:
+- Microphone/audio board:
+- Level shifter/buffer:
+- Other:
 
-Overall result:
-FULLY WORKING / PARTIALLY WORKING / NOT WORKING
-```
+## Firmware
 
-## Useful evidence
+- iDotMatrix Usermod version:
+- WLED version:
+- WLED commit SHA:
+- PlatformIO environment/profile:
+- iDotMatrix logical profile:
 
-When possible, attach:
+## Functional results
 
-- the complete PlatformIO environment name;
-- relevant build log lines showing flash/RAM/PSRAM configuration;
-- serial logs around failures;
-- WLED `/json/info` diagnostics;
-- screenshots or short videos for mapping/rendering issues;
-- the exact sequence needed to reproduce a problem.
+Mark each item `PASS`, `FAIL`, or `NOT TESTED`.
 
-Please do not report only “works” without the WLED commit and hardware details: future WLED revisions can change framework, Usermod inheritance, partitioning and output backends.
+- Boot / WLED operation:
+- BLE advertising:
+- Official app connection:
+- Brightness:
+- Clock:
+- Static images:
+- GIF:
+- TEXT 16:
+- TEXT 32:
+- TEXT 64:
+- Alarm:
+- Program/Schedule:
+- Preset / Default:
+- Carousel:
+- Reset:
+- Reboot/reconnect:
+- AudioReactive LEVEL effects:
+- AudioReactive FFT effects:
+- Extended soak test:
+
+## Problems observed
+
+Describe any:
+
+- compilation errors;
+- pin conflicts;
+- mapping/orientation errors;
+- incorrect colors;
+- flicker;
+- BLE instability;
+- filesystem problems;
+- watchdog/reboot events;
+- memory exhaustion;
+- power problems;
+- peripheral electrical issues;
+- feature-specific failures.
+
+## Overall result
+
+Choose the closest description:
+
+- Fully working in the tested configuration
+- Mostly working with minor limitations
+- Partially working
+- Boots/compiles but major functions fail
+- Not working
+
+Please include logs, screenshots, photographs and exact reproduction steps when they help explain the result.

@@ -9,8 +9,12 @@ The primary 0.9 hardware target is an **Adafruit MatrixPortal ESP32-S3 driving a
 ## Start here
 
 - [[Getting Started]] — install and build the current 0.9 target.
-- [[Supported Hardware]] — qualified, validated and experimental boards/displays.
-- [[Hardware Compatibility Report]] — tell us what hardware you tested.
+- [[Supported Hardware]] — hardware catalog overview and support-state definitions.
+- [[Controller Boards]] — controller-board specifications and project notes.
+- [[LED Matrices]] — matrix/panel catalog independent of controller choice.
+- [[Peripherals]] — buzzer, RTC, audio and interface hardware.
+- [[Tested Combinations]] — complete board + matrix combinations actually exercised.
+- [[Hardware Compatibility Report]] — tell us what hardware you tested, including failures.
 - [[Display and Resolution Model]] — logical 16/32/64 profiles and physical scaling.
 - [[BLE Protocol Overview]] — transport, framing and architecture.
 - [[Protocol Reference]] — implemented commands and media transactions.

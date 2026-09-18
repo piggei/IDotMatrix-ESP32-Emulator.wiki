@@ -2,7 +2,12 @@
 
 - [[Home]]
 - [[Getting Started]]
-- [[Supported Hardware]]
+- **Hardware**
+  - [[Supported Hardware]]
+  - [[Controller Boards]]
+  - [[LED Matrices]]
+  - [[Peripherals]]
+  - [[Tested Combinations]]
   - [[Hardware Compatibility Report]]
 - [[Display and Resolution Model]]
 - [[BLE Protocol Overview]]
