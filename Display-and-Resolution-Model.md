@@ -1,41 +1,55 @@
-The 0.9 renderer separates the **logical iDotMatrix screen profile** from the **physical WLED matrix**.
+# Display and Resolution Model
+
+The emulator deliberately separates the **logical iDotMatrix display profile** from the **physical LED panel** attached to the ESP32.
 
 ## Logical profiles
 
-| Screen type | Logical resolution |
-|---|---:|
+The official app-facing profiles currently implemented are:
+
+| Screen type | Logical size |
+|---:|---:|
 | `0x01` | 16x16 |
 | `0x03` | 32x32 |
 | `0x04` | 64x64 |
 
-The logical profile defines protocol coordinates, app-visible capabilities, TEXT sizes and media dimensions.
+The logical size controls protocol-facing coordinates, image dimensions, text layout and renderer geometry.
 
-## Physical output
+## Physical output families
 
-WLED remains responsible for the real LED/panel topology. The Usermod publishes a logical framebuffer to WLED's normal 2D pixel model.
+The current firmware supports:
+
+- WS2812/FastLED output;
+- HUB75 DMA output on the ESP32-S3 reference target.
 
 ## Scaling
 
-For supported 16/32/64 combinations:
+The final output stage performs one of three operations:
 
-- **upscaling** uses nearest-neighbour replication;
-- **downscaling** uses box averaging.
+```text
+logical framebuffer
+        |
+        +--> same dimensions --------> direct copy
+        +--> smaller than physical --> nearest-neighbor upscaling
+        +--> larger than physical --> box-average downscaling
+        |
+        v
+physical output
+```
 
-Examples on a 64x64 physical panel:
+This architecture prevents protocol parsing and individual visual features from needing to know how the final LEDs are wired.
 
-- logical 64x64 -> native 1:1;
-- logical 32x32 -> 2x upscale;
-- logical 16x16 -> 4x upscale.
+## Why this matters
 
-The physical 32x32 path is not yet a release qualification blocker; logical 32x32 behavior has been exercised through the 64x64 hardware/scaler.
+A 16x16 app profile can be displayed on a 64x64 HUB75 panel without rewriting each effect. Conversely, larger logical content can be reduced for a smaller test panel.
 
-## Renderer-specific layouts
+The strongest release qualification covers native 64x64 on HUB75 and native 16x16 on WS2812. Other combinations are supported by the architecture but are not all separately hardware-qualified.
 
-Some 0.9 content uses native higher-resolution composition instead of merely scaling 16x16 artwork. Examples include:
+## Rotation
 
-- combined time/date Clock layouts on 64x64;
-- TEXT 16/32/64 rendering;
-- static multi-row TEXT pages;
-- resolution-specific punctuation alignment in Clock and timers.
+The protocol exposes a 180-degree flip function, which is implemented by the emulator.
 
-See [[Text and Fonts]] for text rules.
+Automatic orientation based on the MatrixPortal S3 accelerometer is **not** part of release 0.5.0. That feature is intentionally deferred.
+
+## Brightness
+
+WS2812 and HUB75 use backend-appropriate brightness handling. On HUB75, brightness is applied through the output-enable/PWM path instead of permanently scaling stored framebuffer RGB values.

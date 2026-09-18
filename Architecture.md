@@ -1,63 +1,82 @@
-The Usermod is designed as a compatibility layer, not as an alternative WLED display driver.
+# Architecture
 
-## High-level data flow
+The emulator is a standalone firmware project. It does not depend on WLED at runtime.
+
+## Main data path
 
 ```text
-iDotMatrix app / BLE
-        ↓
-BLEServer + framing queue
-        ↓
-FA02 assembler / protocol parser
-        ↓
-Bulk / automation / media state
-        ↓
-Renderer / Carousel / Preset
-        ↓
-logical RGB canvas
-        ↓
-iDotMatrix WLED effect
-        ↓
-WLED 2D pixel model
-        ↓
-physical LED/HUB75 backend
+Official iDotMatrix app
+        |
+        v
+BLE GATT server
+        |
+        v
+protocol / packet dispatch
+        |
+        +--> device state
+        +--> media assembly + CRC32
+        +--> automation state
+        +--> LittleFS persistence
+        |
+        v
+display-mode ownership
+        |
+        v
+logical framebuffer (16 / 32 / 64)
+        |
+        v
+scaler / physical mapping
+        |
+        +--> FastLED / WS2812
+        +--> HUB75 DMA
 ```
-
-## Main components
-
-- `IDotMatrixBLEServer` — GATT services, advertising, bounded receive queue.
-- `IDotMatrixFA02Assembler` — logical FA02 packet reassembly.
-- `IDotMatrixProtocol` — command decoding, ACK generation and routing.
-- `IDotMatrixBulkTransfer` — normal Bulk transaction handling and CRC32.
-- `IDotMatrixRenderer` — logical canvas, effects, text, clocks and timers.
-- `IDotMatrixMedia` / `IDotMatrixCompactGif` — image/GIF decoding paths.
-- `IDotMatrixCarousel` — persistent Device Assets bank.
-- `IDotMatrixPreset` — volatile staged/active Preset playlist.
-- `IDotMatrixAutomation` — alarms and programs/schedules.
-- `IDotMatrixAudioSource` — optional bridge to WLED AudioReactive data.
-- `IDotMatrixWLEDAdapter` — WLED state/ownership integration.
-- `usermod_idotmatrix.cpp` — Usermod lifecycle/configuration/diagnostics.
 
 ## Display ownership
 
-WLED and the iDotMatrix compatibility layer share one physical display.
+Only one display mode should own the visible framebuffer at a time. Representative modes include:
 
-Selecting native WLED content releases iDotMatrix display ownership. A later iDotMatrix display command reclaims the `iDotMatrix` effect. Internal automation/player state may continue to exist while hidden, depending on the feature contract.
+- Solid;
+- RAW/image;
+- Graffiti;
+- GIF;
+- TEXT;
+- procedural effects;
+- Audio/Rhythm;
+- Clock;
+- Countdown;
+- Stopwatch;
+- Scoreboard;
+- Carousel;
+- Preset.
 
-Live content must suspend autonomous Carousel/Preset playback when appropriate so a dwell timer cannot later overwrite the newly selected live screen.
+Entering a new live mode stops autonomous players that would otherwise continue repainting the display.
 
-## Filesystem ownership
+## Logical/physical separation
 
-LittleFS is shared with WLED, but iDotMatrix cleanup is namespace-scoped. See [[Media Storage]].
+All feature geometry is authored against the logical iDotMatrix canvas. The final output stage is responsible for adapting it to the physical matrix. This keeps protocol behavior independent from whether the hardware is 16x16 WS2812 or 64x64 HUB75.
 
-## Memory strategy
+## Persistence model
 
-The project avoids permanent large buffers where possible:
+- Device Assets Carousel — persistent;
+- Alarm/Program media and metadata — persistent where implemented by emulator policy;
+- Preset/Default — volatile;
+- live display state — runtime;
+- time — runtime unless optional RTC support is enabled.
 
-- normal FA02 reassembly has bounded inline storage with temporary expansion;
-- large 64-pixel TEXT is dynamically allocated only during transfer/playback and prefers PSRAM;
-- GIF backend selection depends on profile and available memory;
-- low-memory targets may use LittleFS frame caching instead of retaining full decoded animation state in RAM.
+## Media safety
 
-## Configuration lifecycle
+The firmware uses temporary/staging paths and CRC32 validation for media transactions so invalid or incomplete content is not silently promoted to the active asset.
 
-Structural changes such as enabling/disabling the Usermod are treated as **restart-required** rather than attempting a complex hot teardown/reinitialization of BLE and all dependent state.
+## Audio transport separation
+
+LEVEL/FFT traffic has its own fixed-frame stream assembler. Ordinary FA02 packets keep their LE16 length-based assembler. Keeping these paths separate is a deliberate architectural rule, not merely a parser optimization.
+
+## Release metadata
+
+The firmware embeds both release and build:
+
+```text
+IDOTMATRIX_FW=0.5.0-B162
+```
+
+The release identifies the public version while the build identifies the exact source state.

@@ -1,83 +1,38 @@
-The hardware section is organized by **component**, not by pre-defined board/display bundles. Each catalog entry can include the actual product photograph, technical characteristics, project-specific notes and an independent support status.
+# Supported Hardware
 
-This distinction is intentional:
+The emulator separates **controller support**, **matrix support** and **tested combinations**.
 
-- a controller board can be documented even before every display combination has been tested;
-- a matrix panel can be documented independently from the controller used to drive it;
-- optional peripherals can have their own requirements and limitations;
-- only the combinations that were actually exercised on real hardware are listed as validated combinations.
-
-## Hardware catalog
-
-### [[Controller Boards]]
-
-Controller and development boards used or investigated by the project.
-
-Each board entry should include:
-
-- a photograph;
-- exact model / PCB revision when known;
-- MCU;
-- flash;
-- PSRAM;
-- wireless interfaces;
-- useful connectors and GPIO characteristics;
-- WLED environment/profile notes;
-- iDotMatrix-specific limitations;
-- project support status.
-
-### [[LED Matrices]]
-
-Display panels and matrix technologies used by the project.
-
-Each matrix entry should include:
-
-- a photograph;
-- interface type;
-- physical resolution;
-- pixel pitch / dimensions when known;
-- scan mode where relevant;
-- voltage/current requirements;
-- WLED backend;
-- logical resolutions exercised by iDotMatrix;
-- project support status.
-
-### [[Peripherals]]
-
-Optional hardware such as:
-
-- active/passive buzzers;
-- RTC modules;
-- microphones / AudioReactive input hardware;
-- level shifters;
-- external power or driver stages;
-- other project accessories.
-
-Peripherals are documented independently because their electrical requirements are often more important than the controller/display combination itself.
-
-## Tested combinations
-
-See [[Tested Combinations]] for complete board + display + firmware combinations that were actually exercised.
-
-A component appearing in the catalog does **not** automatically mean that every possible combination is supported.
+A board or panel appearing in the catalog does not imply that every possible combination has been hardware-qualified.
 
 ## Support states
 
 | Status | Meaning |
 |---|---|
-| **Qualified** | Extensively tested on real hardware and used as a project/release qualification target. |
+| **Qualified** | End-to-end physical validation across representative BLE, display, storage and runtime behavior. |
 | **Validated** | Core functionality has been tested successfully on real hardware. |
-| **Simulated** | Software/rendering path has been exercised without that exact physical hardware. |
-| **Experimental** | Expected to work or under investigation, but hardware validation is incomplete. |
-| **Community reported** | Reported by a user; project maintainers have not reproduced the test yet. |
-| **Unsupported** | Known to be incompatible or intentionally outside the supported architecture. |
+| **Simulated** | The software/rendering path has been exercised without that exact physical combination. |
+| **Experimental** | Expected to work or under investigation, but not release-qualified. |
+| **Community reported** | Reported by another user; not yet reproduced by the project. |
+| **Unsupported** | Known to be incompatible or intentionally outside the current architecture. |
 
-## Help us expand the hardware catalog
+## Current qualified combinations
 
-If you use the Usermod with a board, matrix or peripheral that is not yet documented, **please tell us about it even if it did not work perfectly**.
+- Adafruit MatrixPortal ESP32-S3 + 64x64 HUB75 — **Qualified**
+- ESP32-C3 + 16x16 WS2812 — **Qualified**
 
-We want both successful and unsuccessful reports. Real-world failures help identify limitations involving memory, pinout, BLE, filesystem, HUB75 timing, power delivery and WLED configuration.
+Classic ESP32 + WS2812 remains architecturally supported and useful for diagnostics, but the iOS-specific profile is not part of the 0.5.0 release gate.
 
-Use the template in [[Hardware Compatibility Report]]. Please include the exact board and panel models whenever possible, photographs or product links if available, and describe which functions were tested.
+## Hardware catalog
 
-Community reports can be added to the catalog as **Community reported** and promoted to **Validated** or **Qualified** after sufficient reproducible testing.
+- [[Controller Boards]]
+- [[LED Matrices]]
+- [[Peripherals]]
+- [[Tested Combinations]]
+
+## What qualification means here
+
+A target is not considered supported merely because it compiles or boots. Qualification requires real-hardware exercise of the relevant output path, BLE interaction, storage behavior and representative display modes.
+
+## Reporting another configuration
+
+Successful and unsuccessful reports are both useful. See [[Hardware Compatibility Report]] and include exact board, matrix, power, firmware release/build and PlatformIO environment whenever possible.

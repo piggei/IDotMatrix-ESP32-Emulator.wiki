@@ -1,77 +1,103 @@
-This page describes the primary **0.9.0 MatrixPortal S3 / HUB75 64x64** installation path.
+# Getting Started
 
-## Reference hardware
+This page describes the primary installation path for the standalone **iDotMatrix ESP32 Emulator 0.5.0**.
+
+## Choose a qualified target
+
+The easiest starting points are:
+
+### MatrixPortal S3 / HUB75 64x64
 
 - Adafruit MatrixPortal ESP32-S3
-- 64x64 HUB75 RGB panel
-- 8 MB flash / 2 MB PSRAM class configuration used by the project
-- stable power supply appropriate for the panel
+- 64x64 RGB HUB75 panel, 1/32 scan
+- 8 MB flash / 2 MB PSRAM
+- PlatformIO environment: `matrixportal_s3_hub75_64`
 
-## Qualified WLED baseline
+### ESP32-C3 / WS2812 16x16
 
-The 0.9 qualification baseline is:
+- ESP32-C3 development board
+- 16x16 WS2812 matrix
+- data pin GPIO4 in the supplied profile
+- PlatformIO environment: `esp32c3_ws2812_16`
 
-```text
-WLED version: 0.17.0-devV5
-Commit: 06ae26db67107cb3f6a3d107a92340035991a063
-Environment: adafruit_matrixportal_esp32s3_idotmatrix_64x64
-```
+See [[Tested Combinations]] for the configurations actually exercised on real hardware.
 
-Later WLED revisions may work, but the project qualification applies to the exact commit above unless a newer baseline is explicitly documented.
+## Requirements
 
-## Repository layout
+Install:
 
-Place the repositories next to each other:
+- Git, if you are cloning the repository;
+- Python/PlatformIO Core or a PlatformIO-enabled IDE;
+- a data-capable USB cable;
+- a correctly powered LED matrix.
 
-```text
-~/repo/
-├── wled_17_dev/
-└── wled-usermod-idotmatrix/
-```
+The reference toolchain is encoded in `platformio.ini`, so PlatformIO is the recommended build method.
 
-The relative layout matters because the supplied PlatformIO profile references the Usermod repository.
+## Build the MatrixPortal target
 
-## Install the MatrixPortal override
-
-From the WLED repository:
+From the repository root:
 
 ```bash
-cp ../wled-usermod-idotmatrix/platformio_override.ini.matrixportal-s3-hub75 platformio_override.ini
+pio run -e matrixportal_s3_hub75_64
 ```
 
-Then clean and build:
+Upload:
 
 ```bash
-pio run -e adafruit_matrixportal_esp32s3_idotmatrix_64x64 -t clean
-pio run -e adafruit_matrixportal_esp32s3_idotmatrix_64x64
+pio run -e matrixportal_s3_hub75_64 -t upload
 ```
 
-The MatrixPortal profile intentionally retains the upstream WLED partition and OTA policy from the qualified WLED baseline.
+Monitor:
 
-## First WLED configuration
+```bash
+pio device monitor -e matrixportal_s3_hub75_64
+```
 
-Configure the HUB75 matrix through WLED using the normal WLED settings for the MatrixPortal/native HUB75 target. WLED owns:
+## Build the ESP32-C3 target
 
-- physical panel dimensions;
-- physical output backend;
-- panel pinout;
-- 2D mapping;
-- rotation/panel policy where supported by WLED;
-- Wi-Fi, NTP, timezone and API integrations.
+```bash
+pio run -e esp32c3_ws2812_16
+pio run -e esp32c3_ws2812_16 -t upload
+```
 
-The Usermod owns only the iDotMatrix compatibility layer and its logical content.
+## First connection
 
-## Verify the Usermod
+After boot:
 
-After boot, verify:
+1. power the matrix and controller correctly;
+2. open the official iDotMatrix application;
+3. scan for the emulator's BLE device;
+4. connect and confirm that Device Info identifies the expected logical display profile;
+5. test brightness and screen power;
+6. send a simple Solid or TEXT command;
+7. test one image/GIF before moving to Carousel, Alarm or Program media.
 
-1. the board advertises the expected iDotMatrix BLE name;
-2. the official application connects;
-3. Device Info reports the configured logical screen type;
-4. WLED exposes the `iDotMatrix` effect;
-5. power and brightness commands affect WLED correctly;
-6. at least one image/GIF and one TEXT object can be displayed.
+## MatrixPortal S3 reference pinout
 
-## Legacy targets
+```text
+R1=42  G1=41  B1=40
+R2=38  G2=39  B2=37
+A=45   B=36   C=48   D=35   E=21
+LAT=47 OE=14  CLK=2
+```
 
-Classic ESP32 and ESP32-C3 16x16 configurations are retained as legacy qualified paths. Their build profiles and different OTA/partition policies are documented in [[Build Profiles]].
+The supplied MatrixPortal build already carries this mapping.
+
+## Important power note
+
+A 64x64 HUB75 panel can draw substantially more current than a controller board should supply through USB alone. Use an appropriately sized 5 V supply for the panel and follow safe common-ground wiring practice.
+
+## Filesystem behavior
+
+The emulator stores received media in LittleFS. The MatrixPortal environment uses a project-local 8 MB partition table with a large factory app partition and a LittleFS-compatible data partition.
+
+Do not upload an empty filesystem image during a routine firmware update unless you intentionally want to erase stored emulator media.
+
+## Next steps
+
+Read:
+
+- [[Display and Resolution Model]] for logical versus physical resolution;
+- [[BLE Protocol Overview]] for transport architecture;
+- [[Media Storage]] before testing Carousel or Preset;
+- [[Troubleshooting]] if the app connects but content is not displayed.

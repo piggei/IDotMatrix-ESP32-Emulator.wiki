@@ -1,27 +1,32 @@
-## 0.8.x — stable 16x16 foundation
+# Development History
 
-The 0.8 line established the stable BLE compatibility layer on classic ESP32 and ESP32-C3 16x16 targets, including media handling, automation, AudioReactive integration and the persistent Carousel model.
+This Wiki focuses on public release milestones rather than internal development builds.
 
-The ESP32-C3 qualification baseline remains useful as a legacy supported target.
+## 0.4.0 / Build 118
 
-## 0.9.0 — MatrixPortal / native HUB75 transition
+Previous stable standalone emulator release.
 
-The 0.9 line moves the primary platform to ESP32-S3/PSRAM and WLED native HUB75 while retaining compatibility with the earlier logical profiles.
+It established the original WS2812-focused baseline before the large-display, multipart-media, Preset and MatrixPortal/HUB75 work included in 0.5.0.
 
-Major work includes:
+## 0.5.0 / Build 162
 
-- logical/physical resolution abstraction for 16/32/64;
-- native 64x64 rendering and scaling;
-- 64-pixel TEXT and large 16654-byte payload support;
-- multi-row static TEXT pages;
-- persistent mixed GIF/TEXT Carousel;
-- volatile Preset/Default playlist with transactional activation;
-- multipart Alarm and Program/Schedule media;
-- original-device-inspired Clock, Countdown, Stopwatch and Scoreboard artwork;
-- LEVEL/FFT audio-effect refinements;
-- WLED ownership transitions;
-- filesystem failure-path hardening;
-- deterministic MatrixPortal qualification against a pinned WLED baseline;
-- preservation of unrelated WLED/PixelForge filesystem assets during iDotMatrix operations/reset.
+First consolidated stable release of the current multi-target emulator architecture.
 
-The final 0.9.0 documentation intentionally focuses on current behavior rather than individual development/RC build numbers.
+Major additions and qualifications include:
+
+- MatrixPortal ESP32-S3 + 64x64 HUB75 support;
+- ESP32-C3 + 16x16 WS2812 qualification;
+- logical 16x16, 32x32 and 64x64 profiles;
+- resolution-independent physical scaling;
+- 16/32/64-pixel TEXT support and multiline static layouts;
+- persistent mixed-content Device Assets Carousel;
+- volatile Preset/Default bank;
+- multipart Alarm and Program/Schedule transfers with CRC32;
+- updated Clock, Countdown, Stopwatch and Scoreboard rendering;
+- five LEVEL and five FFT Audio/Rhythm effects;
+- dedicated audio stream framing;
+- explicit TEXT/Preset/Carousel display ownership;
+- LittleFS-backed media storage and transactional publication paths;
+- cleaned release documentation with separate release/build identifiers.
+
+The 16x16 Stopwatch animation was revalidated against an original-device reference video before release and required no further geometry change.

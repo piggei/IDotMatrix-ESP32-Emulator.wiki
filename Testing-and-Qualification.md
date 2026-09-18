@@ -1,71 +1,55 @@
-The project uses multiple validation layers.
+# Testing and Qualification
 
-## Host regression suite
+Release 0.5.0 / build 162 was closed only after the main runtime paths and both primary hardware targets were exercised on real hardware.
 
-The host suite covers areas including:
+## Hardware-qualified targets
 
-- build profiles;
-- protocol framing and ACK behavior;
-- BLE framing;
-- FA02 assembly;
-- Bulk transfer and CRC32;
-- renderer output;
-- TEXT paging and 64-pixel payloads;
-- audio source mapping;
-- alarms and programs/schedules;
-- Preset and Carousel routing/failure paths;
-- GIF/media handling;
-- WLED ownership transitions;
-- package/documentation invariants.
+### MatrixPortal ESP32-S3 + 64x64 HUB75
 
-The C++ host tests are compiled with strict warnings (`-Wall -Wextra -Werror -pedantic`).
+Validated with the official iDotMatrix app across representative BLE control, storage and display paths.
 
-## Sanitizers
+### ESP32-C3 + 16x16 WS2812
 
-Critical components are exercised with AddressSanitizer and UndefinedBehaviorSanitizer. Larger suites may also be run component-by-component when an execution environment imposes a global time limit.
+Validated for the native 16x16 profile and WS2812 output path.
 
-## Filesystem failure tests
+## Functional qualification
 
-Preset and Carousel include fault-injection coverage for transaction/rollback paths so a failed rename/write/manifest operation cannot silently produce a mixed active state.
+The 0.5.0 release considers the following areas qualified:
 
-Preset recovery intentionally differs from persistent features: Preset is volatile and is cleared at reboot.
+- BLE advertising/services and Device Info;
+- time synchronization;
+- screen power and brightness;
+- 180-degree rotation;
+- Clock, Countdown, Stopwatch and Scoreboard;
+- TEXT rendering and motion modes;
+- Solid, Graffiti/DIY, static images and GIFs;
+- persistent Device Assets Carousel;
+- volatile Preset/Default playback;
+- Alarm and Program/Schedule multipart media transfers;
+- LEVEL and FFT Audio/Rhythm effects;
+- dedicated audio stream framing;
+- recovery from Audio/Rhythm to normal FA02 commands;
+- TEXT/Preset/Carousel ownership isolation;
+- LittleFS-backed media behavior.
 
-## Current primary hardware qualification
+## Regression points closed before release
 
-Reference platform:
+Particular late-stage checks included:
 
-```text
-Adafruit MatrixPortal ESP32-S3
-64x64 HUB75 panel
-WLED 0.17.0-devV5
-commit 06ae26db67107cb3f6a3d107a92340035991a063
-```
+- FFT stream fragmentation and concatenation;
+- transition from FFT back to Clock/GIF/Carousel/Preset/normal commands;
+- live TEXT not being overwritten by Preset or Carousel playback;
+- 16x16 Stopwatch frame geometry against an original-device reference video;
+- hardware operation on both MatrixPortal S3 and ESP32-C3.
 
-Validated areas include:
+## Release exclusions
 
-- native 64x64 rendering;
-- 16x16 and 32x32 logical profiles through the universal scaler;
-- 64-pixel TEXT and complete 16654-byte payload path;
-- multi-row non-scrolling TEXT;
-- GIF/image playback;
-- Clock/timers/scoreboard;
-- audio effects;
-- Alarm and Program/Schedule;
-- Preset and Carousel;
-- WLED/iDotMatrix ownership transitions;
-- LittleFS coexistence with independent WLED/PixelForge files;
-- reset behavior preserving unrelated filesystem content.
+The following are not release blockers because they are outside the supported 0.5.0 runtime scope:
 
-## Physical 32x32 status
+- complete iOS/RCSP compatibility on the diagnostic classic ESP32 path;
+- password SET/VERIFY;
+- accelerometer-based automatic rotation.
 
-A dedicated physical 32x32 panel is not required for the 0.9.0 release qualification. The logical 32x32 path has been exercised through the 64x64 hardware/scaler and remains a candidate for community validation.
+## Packaging policy
 
-## Community qualification
-
-Hardware reports are actively encouraged. See [[Supported Hardware]] and [[Hardware Compatibility Report]]. A board may move through these states:
-
-```text
-Experimental -> Simulated/Validated -> Qualified
-```
-
-Promotion is evidence-based and should include the exact WLED commit plus a reproducible test result.
+A final release package should contain no `.pio` output, cache directory, temporary diagnostics or pre-release version identifier. Public documentation is maintained in English.

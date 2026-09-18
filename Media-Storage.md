@@ -1,55 +1,58 @@
-The Usermod uses WLED's LittleFS for persistent or staged media while keeping file ownership scoped to iDotMatrix-managed namespaces.
+# Media Storage
 
-## Carousel
+The emulator uses LittleFS for persistent media and deliberately separates persistent Device Assets from volatile Preset content.
 
-Carousel / Device Assets is persistent:
+## LittleFS
 
-- 12 slots (`0..11`);
-- GIF and TEXT supported;
-- survives BLE disconnect;
-- can resume at boot when the `iDotMatrix` effect is selected as the WLED boot content;
-- replacement uses transactional/rollback behavior;
-- frame caches may be retained for unchanged GIF content on low-memory backends.
+The reference MatrixPortal S3 partition provides a LittleFS-compatible data area of approximately 2.94 MB. Normal firmware updates should not overwrite that data partition unless intentional media erasure is desired.
+
+## GIF and image transfers
+
+Received media is assembled with declared-length and CRC32 validation. Large compressed GIF paths are filesystem-backed so they do not require one contiguous RAM allocation for the full compressed object.
+
+## Device Assets / Carousel
+
+Carousel is the persistent 12-slot device-asset bank.
+
+Properties:
+
+- slots `0..11`;
+- persistent across normal reboot;
+- mixed GIF/TEXT playback supported by the emulator;
+- transactional replacement behavior;
+- explicit display ownership transitions;
+- indeterminate transfer indicator rather than a fake overall percentage.
+
+A Carousel reconfiguration does not imply that every slot will be uploaded again. The emulator therefore does not pretend to know a global transfer percentage from the configured slot count alone.
 
 ## Preset / Default
 
-Preset is intentionally **volatile**:
+Preset is separate from Carousel.
 
-- protocol slots `14..19`;
-- up to 6 entries;
-- pending uploads are staged;
-- activation is atomic within the current session;
-- temporary files and metadata are cleared at reboot/reset;
-- no Preset recovery is attempted after reboot.
+Properties:
 
-## Alarm and Program/Schedule
+- six volatile slots `14..19`;
+- mixed TEXT/GIF/image content;
+- temporary LittleFS staging;
+- activation only on `06/02`;
+- not restored after reboot/reset.
 
-Alarm and Program media may use multipart assembly above normal FA02 reassembly. Committed automation state is kept separate from an in-progress replacement so failed transfers do not destroy the previous valid object.
+Uploaded Preset media does not preview automatically. Activation is explicit.
 
-## LittleFS coexistence with WLED / PixelForge
+## Live-content ownership
 
-The filesystem is shared with WLED. As a result, media written by iDotMatrix can be visible to other WLED tools such as PixelForge.
-
-The reverse direction is intentionally isolated: iDotMatrix manages only files belonging to its own namespaces and does not perform a blanket filesystem wipe.
-
-Hardware validation confirmed the following behavior on the MatrixPortal 64x64 target:
-
-1. two independent images were added through WLED/PixelForge;
-2. a new iDotMatrix Carousel was uploaded;
-3. iDotMatrix Presets were uploaded;
-4. an iDotMatrix reset was executed;
-5. both independently stored WLED/PixelForge images remained present.
-
-This means useful coexistence is possible:
+When live content such as TEXT, GIF or Clock becomes active:
 
 ```text
-PixelForge/WLED can see compatible iDotMatrix media files
-while
-iDotMatrix cleanup/reset preserves unrelated WLED files
+stop current Preset playback
+cancel active/pending Carousel playback
+keep stored Carousel assets
+keep staged Preset media unless reset/reboot semantics remove it
+make the new live mode the sole display owner
 ```
 
-The official iDotMatrix mobile app does **not** enumerate arbitrary media already stored on the matrix. Its media library is app-side, so WLED/PixelForge files will not automatically appear inside the iDotMatrix app.
+This is essential to prevent old autonomous players from repainting the display after a live command.
 
-## Reset ownership
+## Device reset
 
-The iDotMatrix reset command clears only Usermod-owned Carousel, alarm, program/schedule and transient iDotMatrix state. It preserves WLED configuration and unrelated filesystem content.
+The emulator's destructive reset clears emulator-owned persistent content including Carousel, Alarm and Schedule state plus volatile Preset state and several stored settings. It does not represent an electrical power cycle.

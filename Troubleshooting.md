@@ -1,47 +1,81 @@
-## The official app connects but content does not appear
+# Troubleshooting
 
-Check that:
-
-- WLED exposes the `iDotMatrix` effect;
-- the configured logical ScreenType matches the intended app profile;
-- the physical WLED matrix is configured correctly;
-- another autonomous player is not reclaiming ownership unexpectedly;
-- the firmware and source build identifiers match the intended package.
-
-## A live TEXT screen is replaced after a few seconds
-
-Current 0.9 behavior suspends active Preset/Carousel playback when live TEXT arrives. If this still happens, verify that the firmware is from the final 0.9 line and collect `/json/info` plus serial logs.
-
-## Font 64 is selectable but large text fails
-
-The 0.9 path supports a complete 16654-byte TEXT object. Older builds with a 4096-byte TEXT transport limit can fail when a 64-pixel message reaches roughly 16 glyphs. Upgrade to the 0.9 release path.
-
-## PlatformIO installs new packages/tools
-
-PlatformIO may update/install framework tools or dependencies when the WLED checkout or `platformio.ini` changes. This is separate from the iDotMatrix renderer itself.
-
-## Stale Usermod path/link
-
-If WLED was moved to a different directory, remove the stale `.pio/libdeps/<environment>` and `.pio/build/<environment>` directories so PlatformIO recreates the Usermod link with the current path.
-
-## OTA source/firmware mismatch
-
-The recommended update workflow extracts the `IDOTMATRIX_BUILD` value from the source and verifies that the same exact string exists in `firmware.bin` before OTA upload. The check should not be restricted to `-dev` builds; it should work with development, RC and final build identifiers.
-
-## BLE instability on classic ESP32
-
-The classic ESP32 profile deliberately avoids incompatible combinations of BLE with certain digital-RMT configurations. Use the supplied qualified profile rather than mixing arbitrary LED backends.
-
-## GIF works poorly or allocation fails
+## The official app does not find the emulator
 
 Check:
 
+- that the firmware booted without an early exception;
+- BLE advertising is active;
+- the intended PlatformIO environment was actually flashed;
+- another phone is not already connected;
+- the board has not remained in programming/JTAG mode after upload.
+
+## The app connects but the matrix stays black
+
+Check:
+
+- `screenOn` state and brightness;
+- physical panel power;
+- correct backend/profile build;
+- MatrixPortal HUB75 pin mapping or WS2812 data pin;
+- logical profile versus expected app content;
+- whether a GIF/media transfer failed CRC or filesystem publication.
+
+Start with a Solid command before testing complex media.
+
+## MatrixPortal upload/monitor confusion
+
+Programming and runtime use different USB identities. Run:
+
+```bash
+pio run -e matrixportal_s3_hub75_64 -t upload
+```
+
+first, then wait for the normal Adafruit runtime serial endpoint before opening the monitor.
+
+## ESP32-C3 tries to compile HUB75/Adafruit_GFX
+
+Use the supplied `esp32c3_ws2812_16` environment. It intentionally overrides `lib_deps` and excludes `ESP32-HUB75-MatrixPanel-DMA`.
+
+## FFT effect freezes the device
+
+This was a historical transport bug fixed before 0.5.0. Release 0.5.0 uses a dedicated 21-byte FFT stream assembler that preserves partial next frames across BLE writes.
+
+If the problem occurs on 0.5.0, confirm the embedded signature:
+
+```text
+IDOTMATRIX_FW=0.5.0-B162
+```
+
+and capture raw FA02 serial diagnostics.
+
+## Live TEXT is replaced after a few seconds
+
+Release 0.5.0 explicitly stops active Preset playback and cancels active/pending Carousel playback when live TEXT takes ownership. If TEXT is still overwritten, verify that build 162 is actually running and capture the mode/packet sequence.
+
+## GIF upload fails
+
+Check:
+
+- free LittleFS space;
+- declared payload size;
+- CRC32;
 - logical GIF dimensions;
-- selected media profile;
-- PSRAM availability;
-- free heap/PSRAM diagnostics;
-- whether the target is using direct decode or LittleFS frame cache.
+- that an empty filesystem image was not accidentally uploaded;
+- serial logs for media abort or storage errors.
 
-## Reset removed iDotMatrix content but not my PixelForge files
+## Stored Carousel disappeared
 
-This is expected. iDotMatrix reset deletes only Usermod-owned media and leaves unrelated WLED/PixelForge files intact.
+A device-state reset intentionally removes emulator-owned Carousel content. A normal reboot should preserve it.
+
+## Preset disappeared after reboot
+
+Expected. Preset/Default is intentionally volatile and is not restored after reboot/reset.
+
+## Clock time is wrong after power cycle
+
+Without optional RTC support, the emulator relies on BLE time synchronization, matching the broad behavior observed on the original 64x64 unit.
+
+## Colors or orientation are wrong
+
+Verify the physical panel mapping and the 180-degree flip setting. Accelerometer-based automatic orientation is not implemented in release 0.5.0.

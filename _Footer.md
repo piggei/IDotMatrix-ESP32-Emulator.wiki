@@ -1,1 +1,3 @@
-iDotMatrix WLED Usermod — documentation for the 0.9.0 release line.
+---
+**iDotMatrix ESP32 Emulator** — release `0.5.0`, build `162`  
+Standalone ESP32 firmware for iDotMatrix BLE protocol emulation. Documentation is maintained in English; protocol claims should distinguish direct observation from emulator policy.

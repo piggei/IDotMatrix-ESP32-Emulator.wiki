@@ -1,37 +1,52 @@
-This page records **complete hardware combinations that were actually exercised**. It is intentionally separate from the component catalog.
+# Tested Combinations
 
-A controller or matrix can appear in [[Controller Boards]] or [[LED Matrices]] without implying that every pairing has been tested.
+This page lists complete hardware combinations actually exercised by the project.
 
-## Project-qualified combinations
+## MatrixPortal ESP32-S3 + 64x64 HUB75
 
-| Controller | Matrix | Logical profile(s) | WLED baseline | Status | Notes |
-|---|---|---|---|---|---|
-| Adafruit MatrixPortal S3 | 64x64 RGB HUB75 | 64x64, 32x32, 16x16 | WLED 0.17.0-devV5 / `06ae26db67107cb3f6a3d107a92340035991a063` | **Qualified** | Primary 0.9 platform. Native 64x64 plus 2x/4x logical upscale paths validated. |
-| ESP32-C3 4 MB reference target | 16x16 digital matrix | 16x16 | `d55037f7510541eddc390c8f3d01afc5787aa44a` | **Qualified (legacy)** | Shared-RMT/IDF5 path. |
-| Classic ESP32 4 MB reference target | 16x16 digital matrix | 16x16 | WLED 16.0.1 historical baseline | **Qualified (legacy)** | Original stable hardware line. |
+| Item | Value |
+|---|---|
+| Controller | Adafruit MatrixPortal ESP32-S3 |
+| MCU | ESP32-S3 |
+| Flash / PSRAM | 8 MB / 2 MB |
+| Matrix | 64x64 RGB HUB75 |
+| Scan | 1/32 |
+| Logical profile | 64x64 (`screenType=0x04`) |
+| Physical output | 64x64 HUB75 |
+| PlatformIO environment | `matrixportal_s3_hub75_64` |
+| Status | **Qualified** |
 
-## Pending / not yet physically qualified
+Validated representative areas include BLE connection, Device Info, brightness/power/rotation, Clock, TEXT, images/GIF, Carousel, Preset, Alarm, Program/Schedule, Countdown, Stopwatch, Scoreboard and LEVEL/FFT Audio/Rhythm.
 
-| Controller | Matrix | Status | Notes |
-|---|---|---|---|
-| MatrixPortal S3 or other suitable HUB75 controller | physical 32x32 panel | **Pending** | 32x32 logical behavior has been simulated/exercised through the 64x64 scaler; dedicated panel qualification remains open. |
+## ESP32-C3 + 16x16 WS2812
 
-## Community-tested combinations
+| Item | Value |
+|---|---|
+| Controller | ESP32-C3 development board |
+| Matrix | 16x16 WS2812 |
+| Logical profile | 16x16 (`screenType=0x01`) |
+| Physical output | 16x16 WS2812 |
+| Data pin | GPIO4 |
+| PlatformIO environment | `esp32c3_ws2812_16` |
+| Status | **Qualified** |
 
-Community results should be added here only when the report contains enough information to identify the hardware and firmware baseline.
+This target validates the compact native 16x16 path without requiring PSRAM or HUB75 support.
 
-Recommended fields:
+## Classic ESP32 + WS2812 diagnostic target
 
-| Controller | Matrix | Peripheral(s) | WLED commit | iDotMatrix version | Result | Reporter / issue |
-|---|---|---|---|---|---|---|
-| _Example_ | _Example_ | _Example_ | _SHA_ | _version_ | Community reported | _link_ |
+| Item | Value |
+|---|---|
+| Controller | Classic ESP32 |
+| Logical profile | 32x32 |
+| Physical output | 16x16 WS2812 |
+| Data pin | GPIO17 |
+| Environment | `ios_compat_esp32_ws2812_32` |
+| Status | **Experimental / diagnostic** |
 
-Use [[Hardware Compatibility Report]] to submit a new result.
+The profile is retained primarily for isolated iOS/RCSP research and is not a release-qualification target.
 
-## Promotion policy
+## Other scaling combinations
 
-A useful progression is:
+The renderer supports 16x16, 32x32 and 64x64 logical canvases independently from physical panel size. Not every possible logical/physical combination has been separately hardware-qualified.
 
-**Community reported** -> **Validated** -> **Qualified**
-
-A community report does not automatically become a project guarantee. Promotion requires reproducible information and, for qualification, broader functional and soak testing.
+A combination should not be promoted to **Qualified** solely because the scaler is known to work on another target.

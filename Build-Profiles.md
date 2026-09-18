@@ -1,67 +1,104 @@
-Build profiles combine two independent choices:
+# Build Profiles
 
-1. the maximum logical iDotMatrix/media profile compiled into the Usermod;
-2. the actual WLED hardware environment controlling MCU, flash, PSRAM and physical output.
+PlatformIO is the recommended reproducible build system for the standalone emulator.
 
-## Primary 0.9 profile
-
-```text
-Override: platformio_override.ini.matrixportal-s3-hub75
-Environment: adafruit_matrixportal_esp32s3_idotmatrix_64x64
-Logical profiles: 16x16, 32x32, 64x64
-Physical output: WLED native HUB75
-```
-
-Qualified WLED baseline:
+## Reference toolchain
 
 ```text
-WLED 0.17.0-devV5
-06ae26db67107cb3f6a3d107a92340035991a063
+Arduino-ESP32  3.3.11
+ESP-IDF        5.5.5
+pioarduino     platform-espressif32 55.03.311
+FastLED        3.10.3
+AnimatedGIF    2.2.3
+HUB75 DMA      pinned commit f17fb7fe9d487e9643f919eb5aeedea8d9d1f8d7
 ```
 
-The MatrixPortal profile deliberately inherits `${common.default_usermods}` from that pinned qualification baseline and then adds iDotMatrix. Therefore WLED commit pinning is part of build reproducibility.
+## `matrixportal_s3_hub75_64`
 
-## Legacy qualified profiles
-
-### Classic ESP32 / 16x16
-
-- WLED 16.0.1
-- Arduino 2.0.17 / ESP-IDF 4.4.7 class baseline
-- I2S LED output path
-- NimBLE 1.4.3
-- single-app/no-OTA partition policy in supplied overrides
-
-### ESP32-C3 / 16x16
+Primary qualified target.
 
 ```text
-WLED commit: d55037f7510541eddc390c8f3d01afc5787aa44a
-Environment: esp32c3dev_idotmatrix_16x16
+board = adafruit_matrixportal_esp32s3
+logical = 64x64
+physical = 64x64 HUB75
+flash = 8 MB
+PSRAM = 2 MB
+filesystem = LittleFS
 ```
 
-- IDF5/shared-RMT path
-- NimBLE 2.x
-- 4 MB target used for qualification
-- optional AudioReactive-specific profile available
+Important build flags include:
 
-## Generic media profiles
+```text
+DISPLAY_BACKEND=DISPLAY_BACKEND_HUB75
+IDOTMATRIX_SCREEN_TYPE=4
+PHYSICAL_MATRIX_WIDTH=64
+PHYSICAL_MATRIX_HEIGHT=64
+BOARD_HAS_PSRAM
+```
 
-The repository also contains 16x16/32x32/64x64-capable overrides used for testing or additional hardware. Availability of a profile does not automatically mean the corresponding board/display combination is qualified.
+Build:
 
-## OTA policy
+```bash
+pio run -e matrixportal_s3_hub75_64
+```
 
-The policies intentionally differ:
+## `esp32c3_ws2812_16`
 
-- legacy classic/C3 release profiles use single-application/no-OTA layouts;
-- the 0.9 MatrixPortal profile retains upstream WLED partitioning and OTA behavior from the pinned qualification commit.
+Qualified native 16x16 target.
 
-## Reproducibility rule
+```text
+board = esp32-c3-devkitm-1
+logical = 16x16
+physical = 16x16 WS2812
+GPIO = 4
+filesystem = LittleFS
+```
 
-When reporting or qualifying hardware, always record:
+This environment overrides `lib_deps` and intentionally does not include the HUB75 library.
 
-- Usermod release/build;
-- WLED version and full commit SHA;
-- exact PlatformIO environment;
-- override file;
-- board/flash/PSRAM details.
+Build:
 
-See [[Hardware Compatibility Report]].
+```bash
+pio run -e esp32c3_ws2812_16
+```
+
+## `ios_compat_esp32_ws2812_32`
+
+Diagnostic classic ESP32 profile.
+
+```text
+board = esp32dev
+logical = 32x32
+physical = 16x16 WS2812
+GPIO = 17
+IOS_HANDSHAKE_EXPERIMENT=1
+```
+
+It is not part of the main 0.5.0 release qualification.
+
+## Default environment warning
+
+The checked-in `default_envs` may point to the diagnostic classic ESP32 target. For reproducible builds, always specify the environment explicitly with `-e`.
+
+## MatrixPortal partition layout
+
+The project-local 8 MB partition table provides:
+
+| Region | Offset | Size | Purpose |
+|---|---:|---:|---|
+| NVS | `0x009000` | 20 KB | Preferences/NVS |
+| factory app | `0x010000` | 4 MB | firmware |
+| TinyUF2 reserved | `0x410000` | 1 MB | Adafruit tooling |
+| data (`spiffs` subtype) | `0x510000` | 2.9375 MB | mounted by Arduino LittleFS |
+
+The partition subtype remains `spiffs` because that is the Arduino-core convention used by `LittleFS.begin()`; PlatformIO still uses `board_build.filesystem = littlefs` for filesystem tooling.
+
+## USB identities on MatrixPortal S3
+
+Programming and runtime expose different USB identities. Start the PlatformIO upload directly; do not wait for the JTAG identity before invoking `pio`, because that identity appears only after the programming transition begins.
+
+## Repository update helper
+
+The repository includes `update_idotmatrix_emulator.sh`, which can synchronize a source archive into a local checkout, invoke the selected PlatformIO upload environment and wait for the normal runtime serial endpoint before opening the monitor.
+
+On MatrixPortal S3 it intentionally does **not** wait for the Espressif JTAG identity before starting the upload, because that USB identity appears only after the programming transition has begun.

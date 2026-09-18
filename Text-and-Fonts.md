@@ -1,66 +1,43 @@
-The official application sends glyph bitmaps; the Usermod does not substitute a local system font.
+# Text and Fonts
 
-## Supported logical font sizes
+The official app sends bitmap glyph data. The emulator preserves and renders that bitmap data rather than substituting local system fonts.
 
-The current renderer supports the captured 16, 32 and 64-pixel font families appropriate to the selected logical matrix profile.
+## Supported glyph families
 
-The 64-pixel path uses a **32x64 glyph bitmap**, 256 bitmap bytes per glyph plus 4 bytes of record metadata.
+The 0.5.0 renderer supports logical text families for:
 
-## Maximum 64-pixel TEXT object
+- 16-pixel glyph height;
+- 32-pixel glyph height;
+- 64-pixel glyph height.
 
-The original 64x64 path can carry up to 64 glyph records:
+The large 64-pixel path supports 32x64 glyph bitmaps with 256 bytes per glyph and the larger complete TEXT objects required by that format.
 
-```text
-14-byte global header
-+ 64 × (4-byte metadata + 256-byte bitmap)
-= 16654 bytes
-```
+## Non-scrolling layout
 
-0.9.0 accepts this complete size end-to-end for:
+Static text uses resolution-aware line capacity:
 
-- live Bulk TEXT;
-- Carousel TEXT;
-- Preset TEXT.
+| Logical canvas | 16 px font | 32 px font | 64 px font |
+|---:|---:|---:|---:|
+| 16x16 | 1 line | — | — |
+| 32x32 | 2 lines | 1 line | — |
+| 64x64 | 4 lines | 2 lines | 1 line |
 
-Large buffers are temporary. On ESP32-S3, allocation prefers PSRAM when available rather than reserving permanent 16 KiB arrays.
+The text block is vertically centered as a composition.
 
-## Static/non-scrolling layout
+## Scrolling text
 
-Non-scrolling TEXT effects can use multiple rows.
+Scrolling remains a single-line behavior. The motion engine advances the bitmap according to the app-provided effect and speed values.
 
-### Logical 64x64
+## Paging
 
-| Font height | Visible rows |
-|---:|---:|
-| 64 | 1 |
-| 32 | 2 |
-| 16 | 4 |
-
-### Logical 32x32
-
-| Font height | Visible rows |
-|---:|---:|
-| 32 | 1 |
-| 16 | 2 |
-
-### Logical 16x16
-
-Only one 16-pixel row is shown.
-
-The renderer centers the **used block of rows vertically**. A partial final page is therefore centered rather than forced to the top of the matrix.
-
-## Scrolling effects
-
-The multi-row rule applies only to effects that do **not** scroll.
-
-Scrolling effects preserve their single-stream/single-row behavior so that horizontal and vertical animation semantics remain compatible with the original device behavior.
-
-## Paging and duration
-
-For static/page-like presentation, page capacity accounts for both horizontal glyph capacity and visible row count. The final static portion retains its normal hold before a playlist advances.
-
-Horizontal-scrolling TEXT duration is derived from the full scroll path; no artificial extra static page is inserted.
+Non-scrolling content that cannot fit on a single page can be shown page by page according to the current text mode. Preset TEXT playback waits for the full text presentation to complete before advancing rather than changing slot immediately after the first visible frame.
 
 ## Ownership
 
-A live TEXT command from the app takes display ownership and suspends an active Preset or Carousel. TEXT rendered internally as part of a Preset/Carousel uses the same parser but does not suspend its own player.
+Live TEXT immediately takes display ownership. Active Preset playback is stopped, and active/pending Carousel playback is cancelled without deleting stored assets.
+
+This prevents an autonomous player from redrawing over newly received live text.
+
+## Fonts are app data
+
+The emulator should not redesign or replace the official app's bitmap font. Visual corrections belong in layout/scaling logic, not in an unrelated local font engine.

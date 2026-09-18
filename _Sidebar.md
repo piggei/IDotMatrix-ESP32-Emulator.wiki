@@ -1,4 +1,4 @@
-**iDotMatrix WLED Usermod 0.9.0**
+**iDotMatrix ESP32 Emulator 0.5.0**
 
 - [[Home]]
 - [[Getting Started]]
@@ -9,14 +9,20 @@
   - [[Peripherals]]
   - [[Tested Combinations]]
   - [[Hardware Compatibility Report]]
-- [[Display and Resolution Model]]
-- [[BLE Protocol Overview]]
-- [[Protocol Reference]]
-- [[Text and Fonts]]
-- [[Media Storage]]
-- [[Audio Reactive]]
-- [[Architecture]]
-- [[Build Profiles]]
-- [[Testing and Qualification]]
-- [[Troubleshooting]]
-- [[Development History]]
+- **Firmware**
+  - [[Display and Resolution Model]]
+  - [[Display Modes]]
+  - [[Architecture]]
+  - [[Build Profiles]]
+  - [[Media Storage]]
+  - [[Audio and Rhythm]]
+  - [[Text and Fonts]]
+- **Protocol**
+  - [[BLE Protocol Overview]]
+  - [[Protocol Reference]]
+  - [[Original Hardware Reference]]
+- **Project**
+  - [[Testing and Qualification]]
+  - [[Troubleshooting]]
+  - [[Development History]]
+  - [[Future Work]]

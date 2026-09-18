@@ -1,12 +1,10 @@
-Please use this template when reporting a new board, matrix, peripheral, or complete combination.
+# Hardware Compatibility Report
+
+Use this template when reporting a new board, panel, peripheral or complete emulator configuration.
 
 **Successful and unsuccessful tests are both useful.**
 
-The goal is not merely to collect “works / does not work” reports, but to build a hardware catalog that can eventually distinguish controller limitations, matrix electrical requirements, WLED configuration issues and iDotMatrix-specific compatibility.
-
 ## Report type
-
-Choose one or more:
 
 - [ ] New controller board
 - [ ] New LED matrix/panel
@@ -30,10 +28,10 @@ Choose one or more:
 - Manufacturer:
 - Exact model/product code:
 - Resolution:
-- Interface:
+- Interface (WS2812/HUB75/other):
 - Pixel pitch:
 - Physical dimensions:
-- Scan mode (HUB75):
+- Scan mode (if HUB75):
 - Supply voltage:
 - Product link:
 - Photo/link to photo:
@@ -42,62 +40,53 @@ Choose one or more:
 
 - Buzzer:
 - RTC:
-- Microphone/audio board:
 - Level shifter/buffer:
 - Other:
 
 ## Firmware
 
-- iDotMatrix Usermod version:
-- WLED version:
-- WLED commit SHA:
-- PlatformIO environment/profile:
-- iDotMatrix logical profile:
+- Emulator release:
+- Emulator build:
+- PlatformIO environment:
+- Logical iDotMatrix profile:
+- Physical matrix size:
 
 ## Functional results
 
 Mark each item `PASS`, `FAIL`, or `NOT TESTED`.
 
-- Boot / WLED operation:
+- Boot:
 - BLE advertising:
 - Official app connection:
+- Device Info:
+- Screen power:
 - Brightness:
+- Rotation:
 - Clock:
+- Countdown:
+- Stopwatch:
+- Scoreboard:
+- Solid/Graffiti:
 - Static images:
 - GIF:
 - TEXT 16:
 - TEXT 32:
 - TEXT 64:
+- Carousel:
+- Preset / Default:
 - Alarm:
 - Program/Schedule:
-- Preset / Default:
-- Carousel:
+- LEVEL audio effects:
+- FFT audio effects:
 - Reset:
 - Reboot/reconnect:
-- AudioReactive LEVEL effects:
-- AudioReactive FFT effects:
 - Extended soak test:
 
 ## Problems observed
 
-Describe any:
-
-- compilation errors;
-- pin conflicts;
-- mapping/orientation errors;
-- incorrect colors;
-- flicker;
-- BLE instability;
-- filesystem problems;
-- watchdog/reboot events;
-- memory exhaustion;
-- power problems;
-- peripheral electrical issues;
-- feature-specific failures.
+Describe any compilation errors, pin conflicts, incorrect mapping, color problems, flicker, BLE instability, filesystem failures, watchdog/reboot events, memory exhaustion, power problems or feature-specific failures.
 
 ## Overall result
-
-Choose the closest description:
 
 - Fully working in the tested configuration
 - Mostly working with minor limitations
@@ -105,4 +94,4 @@ Choose the closest description:
 - Boots/compiles but major functions fail
 - Not working
 
-Please include logs, screenshots, photographs and exact reproduction steps when they help explain the result.
+Include serial logs, screenshots, photographs and exact reproduction steps when useful.
