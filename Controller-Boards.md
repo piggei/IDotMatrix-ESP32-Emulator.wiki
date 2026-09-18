@@ -118,25 +118,94 @@ The classic ESP32 4 MB target represents the original WLED/iDotMatrix developmen
 
 ---
 
-## Heltec boards
+## Heltec WiFi Kit 32 V2.1
 
-> **Project status:** Exact model pending
+![Heltec WiFi Kit 32 V2.1](images/heltec-wifi-kit-32-v2.1.png)
 
-Heltec produces many ESP32-family boards with different MCUs, flash/PSRAM configurations, displays, GPIO assignments and power circuits. The Wiki therefore does **not** treat “Heltec” as one generic board.
+> **Project status:** Documented hardware; combination qualification is tracked separately
 
-When the exact board used by the project is identified, add it as a dedicated entry with:
+The **Heltec WiFi Kit 32 V2.1** is an ESP32 development board with an integrated 0.96-inch OLED, Li-Po battery support, Wi-Fi and Bluetooth. Revision V2.1 entered public sale in May 2019 and upgraded the board to 8 MB of flash while improving RF performance, charging indication and power management.
 
-- exact commercial model and hardware revision;
-- photograph;
-- MCU;
-- flash and PSRAM;
-- USB and wireless capabilities;
-- useful connectors and GPIO;
-- WLED environment;
-- iDotMatrix test status;
-- board-specific limitations.
+### Main characteristics
 
----
+| Item | Value |
+|---|---|
+| MCU | Espressif ESP32 |
+| CPU | Dual-core Xtensa, up to 240 MHz |
+| Flash | **8 MB** on V2.1 |
+| SRAM | ESP32 internal SRAM; V2.1 vendor material lists 320 KB application RAM |
+| Wi-Fi | IEEE 802.11 b/g/n, 2.4 GHz |
+| Bluetooth | Bluetooth Classic + BLE 4.2 |
+| USB | Micro-USB |
+| USB-to-UART | CP2102 |
+| Display | 0.96-inch 128x64 OLED, SSD1306 |
+| Antenna | Improved onboard 2.4 GHz antenna on V2.1 |
+| Battery | Li-Po connector with charging and battery-voltage monitoring |
+| Battery sensing | ADC2_4 / GPIO13 |
+| Vext | Switchable external-power output controlled by GPIO21 |
+| Deep sleep | About 800 uA according to the V2.1 revision notes |
+| Board dimensions | Approximately 50.2 x 25.5 mm |
+| Pin pitch | 2.54 mm |
+
+### V2.1 revision highlights
+
+- Public sale from May 2019.
+- Flash upgraded from 4 MB to **8 MB**.
+- Improved 2.4 GHz antenna design and impedance matching.
+- Charging-status orange LED blinking issue corrected.
+- Basic low-power redesign, with approximately 800 uA quoted in deep sleep.
+- Battery-voltage detection added on GPIO13.
+- `Vext` switchable external-power output added.
+- Power-management and general circuit stability improved.
+
+`Vext` is controlled by GPIO21:
+
+```cpp
+digitalWrite(21, LOW);   // Vext ON
+digitalWrite(21, HIGH);  // Vext OFF
+```
+
+### Useful interfaces and pin notes
+
+The ESP32 provides UART, I2C, SPI, ADC, capacitive-touch and DAC peripherals. The board exposes the main buses and GPIOs on 2.54 mm headers.
+
+Useful board-specific assignments include:
+
+| Function | GPIO / note |
+|---|---|
+| I2C SDA / Vext control | GPIO21 |
+| I2C SCL | GPIO22 |
+| Battery voltage sensing | GPIO13 / ADC2_4 |
+| OLED SDA | GPIO4 |
+| OLED SCL | GPIO15 |
+| OLED reset | GPIO16 |
+| UART0 TX/RX | GPIO1 / GPIO3 |
+
+Some exposed ESP32 pins are boot-strapping pins, input-only pins or are shared with onboard hardware. Check the board pinout before assigning iDotMatrix peripherals.
+
+### Power and onboard hardware
+
+The board includes:
+
+- 0.96-inch 128x64 OLED;
+- Li-Po charging and automatic USB/battery power support;
+- battery-voltage monitoring;
+- switchable `Vext` rail for external devices;
+- RESET and PRG/BOOT controls;
+- CP2102 USB-to-UART interface.
+
+### iDotMatrix notes
+
+This entry documents the **exact Heltec WiFi Kit 32 V2.1 hardware revision**. Hardware catalog entries do not automatically imply that every matrix/peripheral combination is qualified.
+
+The board's 8 MB flash and classic dual-core ESP32 make it an interesting iDotMatrix/WLED platform, while its onboard OLED, Vext control and battery circuitry consume or share GPIO resources that must be considered when selecting matrix and peripheral pins.
+
+See [[Tested Combinations]] for combinations actually exercised by the project.
+
+### References
+
+- [ESPBoards - Heltec WiFi Kit 32](https://www.espboards.dev/esp32/heltec-wifi-kit-32/)
+- Heltec WiFi Kit 32 V2.1 revision information supplied with the project hardware.
 
 ## Adding a new controller board
 
