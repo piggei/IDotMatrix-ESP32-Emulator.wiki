@@ -16,7 +16,7 @@ This is the physical HUB75 panel used for the main 0.9 development and qualifica
 
 | Item | Value |
 |---|---|
-| Resolution | 64 x 64 pixels |
+| Resolution | 64x64 pixels |
 | LED package | SMD2121 black lamps |
 | Interface | HUB75 RGB |
 | Pixel pitch | 3 mm |
@@ -69,23 +69,59 @@ Record at least:
 
 ---
 
-## 16x16 digital matrix
+## 16x16 WS2812B ECO flexible RGB matrix
 
-> **Project status:** Qualified legacy display class; exact panel entry to be completed
+![WS2812B ECO 16x16 flexible RGB matrix](images/ws2812b-16x16-eco.png)
 
-The 16x16 matrix is the original iDotMatrix-compatible display generation used by the legacy ESP32 and ESP32-C3 paths.
+> **Project role:** Legacy 16x16 physical matrix used with the classic ESP32 and ESP32-C3 iDotMatrix profiles.
+
+This is a flexible **WS2812B ECO 16x16 RGB matrix** with 256 individually addressable pixels. The panel is a native 16x16 display, so the iDotMatrix 16x16 logical canvas maps directly to the physical pixels without scaling.
+
+### Main characteristics
 
 | Item | Value |
 |---|---|
-| Resolution | 16 x 16 |
-| Logical profile | 16x16 |
-| Project role | Original / legacy display generation |
-| Qualified controllers | Legacy ESP32 and ESP32-C3 paths |
+| Physical resolution | **16x16 pixels** |
+| Pixel count | 256 |
+| LED / protocol | WS2812B ECO, individually addressable RGB |
+| LED package | SMD5050 |
+| LED chip | Epistar, according to the product listing |
+| Physical panel size | **16 x 16 cm** |
+| Supply voltage | **5 V DC** |
+| Rated power | Up to 0.3 W per pixel according to the product listing |
+| Waterproofing | None; indoor use |
+| Wiring | VCC red, GND black, DATA blue |
+| Controller | External controller required |
+| Power supply | External regulated 5 V supply required |
+| Construction | Flexible panel |
 
-The exact LED technology, electrical interface and physical panel model should be added once the specific matrix used for qualification is documented.
+The same product family is also sold as an **8x32** panel with 256 pixels and an 8 x 32 cm physical size. That is a different physical geometry and should not be confused with the 16x16 matrix used by this project.
 
----
+### Electrical notes
 
+The panel does not include a controller or power supply. It requires:
+
+- a regulated 5 V DC supply;
+- a compatible digital controller;
+- common ground between controller and panel;
+- appropriate power wiring for the expected LED load.
+
+The product listing quotes 0.3 W per pixel. At full simultaneous output this represents a substantial theoretical load, so the matrix should not be powered from a development-board regulator.
+
+### iDotMatrix notes
+
+For the native 16x16 panel:
+
+```text
+iDotMatrix logical canvas : 16x16
+physical matrix           : 16x16
+scale                     : 1:1
+pixel backend             : WS2812B / WLED
+```
+
+This is fundamentally different from the HUB75 64x64 target: the 16x16 panel is a serial individually addressable WS2812B matrix, while the 64x64 panel uses the parallel HUB75 interface.
+
+See [[Tested Combinations]] for the controller boards and WLED profiles actually exercised with this panel.
 ## Adding a new matrix
 
 Please report both successful and unsuccessful tests. HUB75 panels with the same nominal resolution can differ in scan mode, address-line wiring, driver ICs and power requirements.
