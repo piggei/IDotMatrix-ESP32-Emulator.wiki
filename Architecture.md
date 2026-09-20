@@ -25,7 +25,7 @@ display-mode ownership
 logical framebuffer (16 / 32 / 64)
         |
         v
-scaler / physical mapping
+orientation / scaler / physical mapping
         |
         +--> FastLED / WS2812
         +--> HUB75 DMA
@@ -53,7 +53,7 @@ Entering a new live mode stops autonomous players that would otherwise continue 
 
 ## Logical/physical separation
 
-All feature geometry is authored against the logical iDotMatrix canvas. The final output stage is responsible for adapting it to the physical matrix. This keeps protocol behavior independent from whether the hardware is 16x16 WS2812 or 64x64 HUB75.
+All feature geometry is authored against the logical iDotMatrix canvas. The final output stage is responsible for orientation and adaptation to the physical matrix. This keeps protocol behavior independent from whether the hardware is 16x16 WS2812 or 64x64 HUB75.
 
 ## Persistence model
 
@@ -76,7 +76,7 @@ LEVEL/FFT traffic has its own fixed-frame stream assembler. Ordinary FA02 packet
 The firmware embeds both release and build:
 
 ```text
-IDOTMATRIX_FW=0.5.0-B162
+IDOTMATRIX_FW=0.5.1-B172
 ```
 
 The release identifies the public version while the build identifies the exact source state.

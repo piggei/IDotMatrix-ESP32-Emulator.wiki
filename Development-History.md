@@ -2,6 +2,22 @@
 
 This Wiki focuses on public release milestones rather than internal development builds.
 
+## 0.5.1 / Build 172
+
+Focused release extending the qualified 0.5.0 baseline.
+
+Major additions:
+
+- hardware-qualified MatrixPortal S3 LIS3DH automatic orientation;
+- generic `IDOTMATRIX_ACCEL_MOUNT_ROTATION=0|90|180|270` sensor mounting compensation;
+- original-hardware reconstruction of the 64x64 Graffiti full-raster transport from Android Bluetooth HCI evidence;
+- dedicated 9-byte Graffiti type-`0x00` receiver using three 4096-byte RGB chunks for the captured 64x64 case;
+- original-device ACK semantics (`0x02` while incomplete, `0x01` when complete);
+- strict isolation of Graffiti type `0x00` from normal 16-byte GIF/RAW/TEXT Bulk `0x01..0x03`;
+- release documentation and PlatformIO defaults aligned with the primary MatrixPortal 64x64 target.
+
+The MPU-6050 / GY-521 backend remains planned and is not part of 0.5.1.
+
 ## 0.4.0 / Build 118
 
 Previous stable standalone emulator release.

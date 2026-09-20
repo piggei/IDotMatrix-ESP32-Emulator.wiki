@@ -74,11 +74,11 @@ GPIO = 17
 IOS_HANDSHAKE_EXPERIMENT=1
 ```
 
-It is not part of the main 0.5.0 release qualification.
+It is not part of the main 0.5.1 release qualification.
 
-## Default environment warning
+## Default environment
 
-The checked-in `default_envs` may point to the diagnostic classic ESP32 target. For reproducible builds, always specify the environment explicitly with `-e`.
+The checked-in `default_envs` is `matrixportal_s3_hub75_64`, the primary 0.5.1 qualification target. Use `-e <environment>` explicitly when building another supported profile.
 
 ## MatrixPortal partition layout
 

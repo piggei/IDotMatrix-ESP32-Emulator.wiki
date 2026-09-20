@@ -1,6 +1,6 @@
 # Protocol Reference
 
-This page summarizes the protocol subset implemented by **iDotMatrix ESP32 Emulator 0.5.0**. It documents confirmed behavior and explicit emulator policy; it does not claim that every command of every original iDotMatrix model is known.
+This page summarizes the protocol subset implemented by **iDotMatrix ESP32 Emulator 0.5.1**. It documents confirmed behavior and explicit emulator policy; it does not claim that every command of every original iDotMatrix model is known.
 
 For uncertain fields, original-device observations and raw captures take precedence over interpretation.
 
@@ -27,7 +27,7 @@ Implemented `SCREEN_TYPE` values:
 The emulator's internal build number is not encoded in this app-facing Device Info packet. The exact firmware state is instead exposed by the source/runtime signature, for example:
 
 ```text
-IDOTMATRIX_FW=0.5.0-B162
+IDOTMATRIX_FW=0.5.1-B172
 ```
 
 ## Time synchronization
@@ -96,7 +96,7 @@ ACK:
 05 00 06 80 STATE
 ```
 
-`00` disables the flip; any non-zero value enables it. This is independent from the not-yet-implemented accelerometer auto-rotation idea.
+`00` disables the flip; any non-zero value enables it. This app-controlled transform is independent from the LIS3DH automatic-orientation layer added in 0.5.1.
 
 ## Full-screen RGB
 
@@ -190,6 +190,28 @@ BBB
 ```
 
 The app command family carries the two score values; rendering is local to the emulator.
+
+### 64x64 full-raster Graffiti - ORIGINAL HARDWARE CONFIRMED
+
+An Android Bluetooth HCI snoop captured against an original 64x64 iDotMatrix confirms a second Graffiti transport for complete RGB rasters. It is **not** the normal 16-byte Bulk format. Each logical packet uses a 9-byte header followed by RGB bytes:
+
+```text
+packet 1: 09 10 00 00 00 00 30 00 00 + 4096 RGB bytes -> 05 00 00 00 02
+packet 2: 09 10 00 00 02 00 30 00 00 + 4096 RGB bytes -> 05 00 00 00 02
+packet 3: 09 10 00 00 02 00 30 00 00 + 4096 RGB bytes -> 05 00 00 00 01
+```
+
+Confirmed interpretation:
+
+- bytes 0..1: logical packet length (`4105`);
+- byte 2: dedicated Graffiti type `0x00`;
+- byte 4: marker `0x00` for the first packet, `0x02` for continuation packets;
+- bytes 5..8: total raster size, little-endian (`12288` for 64x64 RGB);
+- byte 9 onward: RGB payload (`4096` bytes per captured packet);
+- ACK status `0x02`: more raster bytes required;
+- ACK status `0x01`: complete raster accepted.
+
+No CRC32 field is present in this 9-byte header. The emulator keeps this receiver state completely separate from normal Bulk, and publishes the framebuffer only after all expected RGB bytes have been received.
 
 ## Common bulk media header
 
@@ -371,6 +393,27 @@ Audio traffic has its own stream assembler and is not passed through the ordinar
 
 See [[Audio and Rhythm]].
 
+
+## Original-hardware command cross-check
+
+The 2026-09-20 Android HCI snoop against the original 64x64 display confirmed several normal FA02/FA03 exchanges in addition to the full-raster Graffiti transport. Exact examples observed were:
+
+| Function | FA02 write | FA03 notification |
+|---|---|---|
+| Time sync | `0B 00 01 80 1A 09 14 07 0F 13 16` | `05 00 01 80 01` |
+| DIY enter | `05 00 04 01 01` | `05 00 04 01 01` |
+| DIY leave | `05 00 04 01 00` | `05 00 04 01 01` |
+| Clock | `08 00 06 01 C0 61 18 D6` | `05 00 06 01 01` |
+| Device Assets view | `04 00 0A 01` | `05 00 0A 01 01` |
+| Device Assets 12-slot setup | `11 00 02 01 0C 00 01 02 03 04 05 06 07 08 09 0A 0B` | `05 00 02 01 01` |
+| Countdown start (15 s) | `07 00 08 80 01 00 0F` | `05 00 08 80 01` |
+| Countdown reset | `07 00 08 80 00 00 00` | `05 00 08 80 01` |
+| Preset activation | `0A 00 06 02 05 0E 0F 10 11 12` | `05 00 06 02 01` |
+| Program state | `05 00 07 80 02` / `05 00 07 80 03` | `05 00 07 80 01` |
+| Display power | `05 00 07 01 00` / `05 00 07 01 01` | `05 00 07 01 01` |
+
+These are packet-level observations from the original device. Media-sized HCI writes are not listed as commands because many of them are fragments of larger logical objects.
+
 ## Device reset
 
 ```text
@@ -379,7 +422,7 @@ See [[Audio and Rhythm]].
 
 The emulator treats this as a destructive **logical device-state reset**, not an electrical ESP32 reboot.
 
-The 0.5.0 policy clears transient renderer state plus emulator-owned Carousel, Alarm and Schedule media/metadata, volatile Preset content, stored brightness, ECO settings and rotation. The active BLE connection and already synchronized volatile software clock can remain valid, and the matrix remains logically on with a black framebuffer ready for the next command.
+The 0.5.1 policy clears transient renderer state plus emulator-owned Carousel, Alarm and Schedule media/metadata, volatile Preset content, stored brightness, ECO settings and app-controlled rotation. The active BLE connection and already synchronized volatile software clock can remain valid, and the matrix remains logically on with a black framebuffer ready for the next command.
 
 Password support is not implemented, so there is no emulator password state to clear.
 

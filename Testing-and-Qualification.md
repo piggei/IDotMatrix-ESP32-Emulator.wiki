@@ -1,6 +1,6 @@
 # Testing and Qualification
 
-Release 0.5.0 / build 162 was closed only after the main runtime paths and both primary hardware targets were exercised on real hardware.
+Release 0.5.1 / build 172 extends the hardware-qualified 0.5.0 / build 162 baseline. The LIS3DH automatic-orientation path was qualified on the MatrixPortal S3, and the 64x64 Graffiti full-raster transport was reconstructed from an Android Bluetooth HCI capture against original iDotMatrix hardware.
 
 ## Hardware-qualified targets
 
@@ -14,15 +14,16 @@ Validated for the native 16x16 profile and WS2812 output path.
 
 ## Functional qualification
 
-The 0.5.0 release considers the following areas qualified:
+The 0.5.1 release carries forward the qualified 0.5.0 behavior and adds the following release-scoped paths:
 
 - BLE advertising/services and Device Info;
 - time synchronization;
 - screen power and brightness;
-- 180-degree rotation;
+- app-controlled 180-degree rotation;
+- LIS3DH automatic orientation at 0/90/180/270 degrees on MatrixPortal S3;
 - Clock, Countdown, Stopwatch and Scoreboard;
 - TEXT rendering and motion modes;
-- Solid, Graffiti/DIY, static images and GIFs;
+- Solid, live Graffiti/DIY, hardware-confirmed 64x64 full-raster Graffiti, static images and GIFs;
 - persistent Device Assets Carousel;
 - volatile Preset/Default playback;
 - Alarm and Program/Schedule multipart media transfers;
@@ -40,16 +41,22 @@ Particular late-stage checks included:
 - transition from FFT back to Clock/GIF/Carousel/Preset/normal commands;
 - live TEXT not being overwritten by Preset or Carousel playback;
 - 16x16 Stopwatch frame geometry against an original-device reference video;
-- hardware operation on both MatrixPortal S3 and ESP32-C3.
+- hardware operation on both MatrixPortal S3 and ESP32-C3;
+- original-hardware HCI confirmation of the dedicated 9-byte full-raster Graffiti framing and ACK sequence;
+- isolation of Graffiti type `0x00` from normal GIF/RAW/TEXT Bulk `0x01..0x03`.
 
 ## Release exclusions
 
-The following are not release blockers because they are outside the supported 0.5.0 runtime scope:
+The following are not release blockers because they are outside the supported 0.5.1 runtime scope:
 
 - complete iOS/RCSP compatibility on the diagnostic classic ESP32 path;
 - password SET/VERIFY;
-- accelerometer-based automatic rotation.
+- MPU-6050 / GY-521 orientation backend (planned, not implemented).
 
 ## Packaging policy
 
 A final release package should contain no `.pio` output, cache directory, temporary diagnostics or pre-release version identifier. Public documentation is maintained in English.
+
+## Final binary publication gate
+
+Repository-level static checks and protocol verification do not replace an on-device smoke test. Before publishing prebuilt firmware, exercise the functional paths above on the intended hardware, with particular attention to full-raster Graffiti, normal RAW/GIF/TEXT Bulk routing and 0/90/180/270-degree orientation transitions.

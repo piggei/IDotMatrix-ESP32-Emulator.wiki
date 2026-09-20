@@ -22,7 +22,9 @@ The emulator intentionally differs from the original hardware in some sound poli
 
 The MatrixPortal S3 contains an onboard LIS3DH accelerometer.
 
-Release 0.5.0 does not consume accelerometer data. Automatic orientation/rotation based on gravity is deferred to a future release so that the 0.5.0 renderer and hardware qualification remain frozen.
+Release 0.5.1 uses this LIS3DH for hardware-qualified automatic orientation. Sensor-specific acquisition is separated from the common orientation engine, and rotation is applied only at the final logical-framebuffer to physical-output mapping stage. `IDOTMATRIX_ACCEL_MOUNT_ROTATION=0|90|180|270` compensates for planar sensor mounting on custom hardware.
+
+The MPU-6050 / GY-521 backend remains planned and is not implemented in 0.5.1. See [[Orientation Sensor]].
 
 ## Audio input hardware
 

@@ -32,7 +32,7 @@ The MatrixPortal S3 is the main reference controller for the large-panel emulato
 
 ### Onboard accelerometer
 
-The board includes an LIS3DH accelerometer. Release 0.5.0 does **not** use it. Accelerometer-driven automatic display rotation is listed as possible future work rather than a current feature.
+The board includes an LIS3DH accelerometer. Release 0.5.1 uses it for hardware-qualified automatic display orientation. The MatrixPortal profile enables the LIS3DH backend and uses `IDOTMATRIX_ACCEL_MOUNT_ROTATION=0`. See [[Orientation Sensor]].
 
 ## ESP32-C3
 
@@ -66,4 +66,4 @@ The repository retains:
 ios_compat_esp32_ws2812_32
 ```
 
-This profile exposes a logical 32x32 iDotMatrix device while driving a physical 16x16 WS2812 matrix on GPIO17 and enables the isolated iOS handshake experiment. It is diagnostic and is not part of the main 0.5.0 qualification gate.
+This profile exposes a logical 32x32 iDotMatrix device while driving a physical 16x16 WS2812 matrix on GPIO17 and enables the isolated iOS handshake experiment. It is diagnostic and is not part of the main 0.5.1 qualification gate.

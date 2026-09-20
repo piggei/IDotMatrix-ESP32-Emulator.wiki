@@ -8,7 +8,7 @@ The phone/app sends already-derived visualization values over BLE.
 
 LEVEL uses a fixed 6-byte frame and one global level value.
 
-Release 0.5.0 provides five LEVEL effects. Current validated artwork includes the dynamic dancer, moving perimeter pattern and animated face variants.
+Release 0.5.1 provides five LEVEL effects. Current validated artwork includes the dynamic dancer, moving perimeter pattern and animated face variants.
 
 LEVEL effects react to fresh packets. Effects that depend on packet activity freeze naturally when no new sample arrives rather than inventing local audio motion.
 
@@ -46,4 +46,4 @@ When a recognized ordinary FA02 command begins after audio traffic, the audio st
 
 ## Qualification
 
-Both LEVEL and FFT rendering plus the dedicated audio transport path were hardware validated on the MatrixPortal S3 / 64x64 reference target before the 0.5.0 release.
+Both LEVEL and FFT rendering plus the dedicated audio transport path were hardware validated on the MatrixPortal S3 / 64x64 reference target as part of the qualified 0.5.0 baseline carried into 0.5.1.

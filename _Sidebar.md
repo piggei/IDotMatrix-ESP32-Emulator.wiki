@@ -1,4 +1,4 @@
-**iDotMatrix ESP32 Emulator 0.5.0**
+**iDotMatrix ESP32 Emulator 0.5.1**
 
 - [[Home]]
 - [[Getting Started]]
@@ -11,6 +11,7 @@
   - [[Hardware Compatibility Report]]
 - **Firmware**
   - [[Display and Resolution Model]]
+  - [[Orientation Sensor]]
   - [[Display Modes]]
   - [[Architecture]]
   - [[Build Profiles]]

@@ -48,7 +48,7 @@ The strongest release qualification covers native 64x64 on HUB75 and native 16x1
 
 The protocol exposes a 180-degree flip function, which is implemented by the emulator.
 
-Automatic orientation based on the MatrixPortal S3 accelerometer is **not** part of release 0.5.0. That feature is intentionally deferred.
+Release 0.5.1 also supports automatic orientation through the MatrixPortal S3 onboard LIS3DH. The orientation engine classifies the stable gravity direction and applies rotation only at the final logical-to-physical output mapping stage, so individual renderers remain unchanged. The app-controlled 180-degree flip remains a separate transform. See [[Orientation Sensor]].
 
 ## Brightness
 

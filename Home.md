@@ -1,4 +1,4 @@
-# iDotMatrix ESP32 Emulator 0.5.0
+# iDotMatrix ESP32 Emulator 0.5.1
 
 Welcome to the Wiki for the **iDotMatrix ESP32 Emulator**.
 
@@ -11,9 +11,9 @@ The project is standalone ESP32 firmware that emulates an iDotMatrix BLE display
 The current stable release is:
 
 ```text
-Release: 0.5.0
-Build:   162
-Firmware signature: IDOTMATRIX_FW=0.5.0-B162
+Release: 0.5.1
+Build:   172
+Firmware signature: IDOTMATRIX_FW=0.5.1-B172
 ```
 
 ## Start here
@@ -25,7 +25,8 @@ Firmware signature: IDOTMATRIX_FW=0.5.0-B162
 - [[Peripherals]] — optional RTC, buzzer and onboard sensors.
 - [[Tested Combinations]] — combinations exercised on real hardware.
 - [[Hardware Compatibility Report]] — template for reporting another configuration.
-- [[Display and Resolution Model]] — logical profiles, physical panels and scaling.
+- [[Display and Resolution Model]] — logical profiles, physical panels, scaling and rotation.
+- [[Orientation Sensor]] — automatic orientation architecture, LIS3DH support and sensor mounting.
 - [[Display Modes]] — Clock, timers, images, effects and display ownership.
 - [[BLE Protocol Overview]] — services, transport and framing architecture.
 - [[Protocol Reference]] — implemented command families and media transactions.
@@ -40,9 +41,9 @@ Firmware signature: IDOTMATRIX_FW=0.5.0-B162
 - [[Development History]] — public release milestones.
 - [[Future Work]] — non-blocking research and possible extensions.
 
-## What 0.5.0 supports
+## What 0.5.1 supports
 
-The stable release includes BLE advertising and iDotMatrix GATT compatibility, Device Info, time synchronization, screen power and brightness control, 180-degree rotation, Clock, Countdown, Stopwatch, Scoreboard, TEXT, Solid, Graffiti/DIY, static images, animated GIFs, persistent Device Assets Carousel, volatile Preset/Default playback, Alarm, Program/Schedule, LEVEL and FFT Audio/Rhythm effects, LittleFS media storage and independent logical/physical display resolutions.
+The stable release includes BLE advertising and iDotMatrix GATT compatibility, Device Info, time synchronization, screen power and brightness control, 180-degree rotation, Clock, Countdown, Stopwatch, Scoreboard, TEXT, Solid, live Graffiti/DIY, hardware-confirmed 64x64 full-raster Graffiti, static images, animated GIFs, persistent Device Assets Carousel, volatile Preset/Default playback, Alarm, Program/Schedule, LEVEL and FFT Audio/Rhythm effects, LittleFS media storage, independent logical/physical display resolutions and hardware-qualified LIS3DH automatic orientation on MatrixPortal S3.
 
 The two main hardware-qualified targets are:
 
@@ -53,8 +54,8 @@ The two main hardware-qualified targets are:
 
 The project deliberately uses two version values:
 
-- **release** — the public software version, for example `0.5.0`;
-- **build** — the exact internal source state, for example `162`.
+- **release** — the public software version, for example `0.5.1`;
+- **build** — the exact internal source state, for example `172`.
 
 This makes hardware reports and protocol captures traceable to an exact firmware state without turning every internal build into a public release.
 
@@ -71,4 +72,4 @@ Raw packet captures take precedence over later interpretation.
 
 ## Security note
 
-The iDotMatrix BLE profile does not require mandatory BLE pairing for the supported compatibility path. A nearby BLE peer capable of writing the exposed characteristics may therefore issue supported commands. CRC32 protects media integrity; it is not an authentication mechanism. Password SET/VERIFY is documented as partially reverse-engineered but is intentionally not implemented in the 0.5.0 runtime.
+The iDotMatrix BLE profile does not require mandatory BLE pairing for the supported compatibility path. A nearby BLE peer capable of writing the exposed characteristics may therefore issue supported commands. CRC32 protects media integrity; it is not an authentication mechanism. Password SET/VERIFY is documented as partially reverse-engineered but is intentionally not implemented in the 0.5.1 runtime.

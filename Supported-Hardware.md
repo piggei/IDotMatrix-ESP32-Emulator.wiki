@@ -20,7 +20,7 @@ A board or panel appearing in the catalog does not imply that every possible com
 - Adafruit MatrixPortal ESP32-S3 + 64x64 HUB75 — **Qualified**
 - ESP32-C3 + 16x16 WS2812 — **Qualified**
 
-Classic ESP32 + WS2812 remains architecturally supported and useful for diagnostics, but the iOS-specific profile is not part of the 0.5.0 release gate.
+Classic ESP32 + WS2812 remains architecturally supported and useful for diagnostics, but the iOS-specific profile is not part of the 0.5.1 release gate.
 
 ## Hardware catalog
 

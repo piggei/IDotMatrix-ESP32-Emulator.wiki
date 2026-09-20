@@ -1,12 +1,10 @@
 # Future Work
 
-Release 0.5.0 is feature-complete for its qualified targets. The items below are non-blocking research or possible future extensions.
+Release 0.5.1 is feature-complete for its qualified targets. The items below are non-blocking research or possible future extensions.
 
-## Automatic rotation
+## Additional orientation sensors
 
-Evaluate the MatrixPortal S3 onboard LIS3DH accelerometer for smartphone-style automatic display rotation.
-
-A future implementation should operate at the final framebuffer/physical mapping stage so existing Clock, TEXT, GIF, Carousel, Preset and Audio renderers do not need separate rotation logic.
+The common automatic-orientation engine and MatrixPortal S3 LIS3DH backend are implemented in 0.5.1. A future backend may add MPU-6050 / GY-521 support through `IDOTMATRIX_ACCEL_DRIVER_MPU6050` while reusing the same normalized X/Y/Z interface, stability logic and `IDOTMATRIX_ACCEL_MOUNT_ROTATION` compensation.
 
 ## iOS compatibility research
 
@@ -30,6 +28,7 @@ Useful future work includes:
 
 - qualify more logical/physical scaling combinations;
 - validate additional ESP32 boards and panels;
+- implement and qualify the planned MPU-6050 / GY-521 backend;
 - revisit PSRAM placement only if a real future workload requires it.
 
 ## Documentation discipline

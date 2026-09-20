@@ -4,7 +4,7 @@ The official app sends bitmap glyph data. The emulator preserves and renders tha
 
 ## Supported glyph families
 
-The 0.5.0 renderer supports logical text families for:
+The 0.5.1 renderer supports logical text families for:
 
 - 16-pixel glyph height;
 - 32-pixel glyph height;
