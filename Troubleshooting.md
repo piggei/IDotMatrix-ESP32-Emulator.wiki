@@ -79,3 +79,7 @@ Without optional RTC support, the emulator relies on BLE time synchronization, m
 ## Colors or orientation are wrong
 
 Verify the physical panel mapping and the app-controlled 180-degree flip setting. On MatrixPortal S3, also check LIS3DH initialization and `IDOTMATRIX_ACCEL_MOUNT_ROTATION`. Release 0.5.1 applies automatic orientation only at the final output mapping stage; see [[Orientation Sensor]].
+
+## RTC / shared-I2C conflict
+
+The DS3231 backend uses fixed address `0x68`. If an ICM-20689/MPU-family sensor is physically strapped to `0x68` on the same GPIO1/GPIO2 bus, both devices cannot coexist. Move the accelerometer to `0x69` (AD0 high where supported) or remove one of the conflicting devices. Address auto-probe tries `0x69` first when the DS3231 backend is enabled.

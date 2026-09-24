@@ -1,6 +1,6 @@
 # Getting Started
 
-This page describes the primary installation path for the standalone **iDotMatrix ESP32 Emulator 0.5.1**.
+This page describes the primary installation path for the standalone **iDotMatrix ESP32 Emulator 0.5.2-rc.4 / Build 186**.
 
 ## Choose a qualified target
 
@@ -19,6 +19,8 @@ The easiest starting points are:
 - 16x16 WS2812 matrix
 - data pin GPIO4 in the supplied profile
 - PlatformIO environment: `esp32c3_ws2812_16`
+- shared I2C: SDA GPIO1 / SCL GPIO2
+- hardware-qualified DS3231 RTC at `0x68` with 60-second recovery retry
 
 See [[Tested Combinations]] for the configurations actually exercised on real hardware.
 
@@ -53,12 +55,28 @@ Monitor:
 pio device monitor -e matrixportal_s3_hub75_64
 ```
 
+## Build with an external ICM-20689 on MatrixPortal
+
+Connect the module to the MatrixPortal I2C bus and build the qualification profile:
+
+```bash
+pio run -e matrixportal_s3_hub75_64_icm20689
+pio run -e matrixportal_s3_hub75_64_icm20689 -t upload
+```
+
+The profile auto-probes sensor addresses `0x68` and `0x69`. The ICM-20689 backend itself is qualified on ESP32-C3; this MatrixPortal/external-sensor combination is not separately qualified. Enable diagnostics locally if needed. See [[Orientation Sensor]] before changing mount rotation or I2C pin overrides.
+
 ## Build the ESP32-C3 target
 
 ```bash
 pio run -e esp32c3_ws2812_16
 pio run -e esp32c3_ws2812_16 -t upload
 ```
+
+
+### ESP32-C3 RTC note
+
+The C3 profile enables DS3231 support by default. If an ICM-20689/MPU-family accelerometer is also attached to the same GPIO1/GPIO2 bus, that sensor must use address `0x69` because the DS3231 is fixed at `0x68`.
 
 ## First connection
 

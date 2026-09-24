@@ -1,4 +1,4 @@
-# iDotMatrix ESP32 Emulator 0.5.1
+# iDotMatrix ESP32 Emulator 0.5.2-rc.4
 
 Welcome to the Wiki for the **iDotMatrix ESP32 Emulator**.
 
@@ -8,13 +8,15 @@ The project is standalone ESP32 firmware that emulates an iDotMatrix BLE display
   <img src="images/idotmatrix-esp32-demo.jpg" alt="iDotMatrix ESP32 Emulator" width="700">
 </p>
 
-The current stable release is:
+The current release candidate is:
 
 ```text
-Release: 0.5.1
-Build:   172
-Firmware signature: IDOTMATRIX_FW=0.5.1-B172
+Release: 0.5.2-rc.4
+Build:   186
+Firmware signature: IDOTMATRIX_FW=0.5.2-rc.4-B186
 ```
+
+The latest stable public release remains `0.5.1 / Build 172`.
 
 ## Start here
 
@@ -23,10 +25,12 @@ Firmware signature: IDOTMATRIX_FW=0.5.1-B172
 - [[Controller Boards]] — ESP32 boards used by the project.
 - [[LED Matrices]] — WS2812 and HUB75 display hardware.
 - [[Peripherals]] — optional RTC, buzzer and onboard sensors.
+- [[Hardware Modules]] — exact peripheral boards, supplied photos and qualification state.
 - [[Tested Combinations]] — combinations exercised on real hardware.
 - [[Hardware Compatibility Report]] — template for reporting another configuration.
 - [[Display and Resolution Model]] — logical profiles, physical panels, scaling and rotation.
-- [[Orientation Sensor]] — automatic orientation architecture, LIS3DH support and sensor mounting.
+- [[Orientation Sensor]] — automatic orientation architecture, LIS3DH, ICM-20689 and sensor mounting.
+- [[Hardware Configuration]] — optional local sensor, I2C, RTC and buzzer override layer.
 - [[Display Modes]] — Clock, timers, images, effects and display ownership.
 - [[BLE Protocol Overview]] — services, transport and framing architecture.
 - [[Protocol Reference]] — implemented command families and media transactions.
@@ -41,9 +45,9 @@ Firmware signature: IDOTMATRIX_FW=0.5.1-B172
 - [[Development History]] — public release milestones.
 - [[Future Work]] — non-blocking research and possible extensions.
 
-## What 0.5.1 supports
+## Current release-candidate status
 
-The stable release includes BLE advertising and iDotMatrix GATT compatibility, Device Info, time synchronization, screen power and brightness control, 180-degree rotation, Clock, Countdown, Stopwatch, Scoreboard, TEXT, Solid, live Graffiti/DIY, hardware-confirmed 64x64 full-raster Graffiti, static images, animated GIFs, persistent Device Assets Carousel, volatile Preset/Default playback, Alarm, Program/Schedule, LEVEL and FFT Audio/Rhythm effects, LittleFS media storage, independent logical/physical display resolutions and hardware-qualified LIS3DH automatic orientation on MatrixPortal S3.
+Release `0.5.2-rc.4 / Build 186` is a documentation-focused successor to RC3/B185. Runtime behavior is intentionally unchanged apart from the release/build signature. RC4 records the exact peripheral modules now used or under qualification: the hardware-qualified three-wire passive low-level-trigger buzzer on GPIO3, the hardware-qualified DS3231 + AT24C32 board (RTC portion used by firmware), and the vendor-described GY-521 / MPU-6050 candidate whose backend remains implemented but not yet hardware-qualified.
 
 The two main hardware-qualified targets are:
 
@@ -54,8 +58,8 @@ The two main hardware-qualified targets are:
 
 The project deliberately uses two version values:
 
-- **release** — the public software version, for example `0.5.1`;
-- **build** — the exact internal source state, for example `172`.
+- **release** — the public software version, for example `0.5.2-rc.4`;
+- **build** — the exact internal source state, for example `186`.
 
 This makes hardware reports and protocol captures traceable to an exact firmware state without turning every internal build into a public release.
 
@@ -72,4 +76,9 @@ Raw packet captures take precedence over later interpretation.
 
 ## Security note
 
-The iDotMatrix BLE profile does not require mandatory BLE pairing for the supported compatibility path. A nearby BLE peer capable of writing the exposed characteristics may therefore issue supported commands. CRC32 protects media integrity; it is not an authentication mechanism. Password SET/VERIFY is documented as partially reverse-engineered but is intentionally not implemented in the 0.5.1 runtime.
+The iDotMatrix BLE profile does not require mandatory BLE pairing for the supported compatibility path. A nearby BLE peer capable of writing the exposed characteristics may therefore issue supported commands. CRC32 protects media integrity; it is not an authentication mechanism. Password SET/VERIFY is documented as partially reverse-engineered but is intentionally not implemented in the supported runtime.
+
+
+## ESP32-C3 RTC and serial note
+
+The ESP32-C3 reference profile enables native USB CDC/JTAG for firmware `Serial` output. The firmware keeps one end-of-setup RTC/boot summary, retries a configured but unavailable DS3231 every 60 seconds by default, and persists Clock style, 12/24-hour mode, date visibility and RGB colour across reboot. Arduino IDE builds must explicitly enable **USB CDC On Boot** and **Hardware CDC and JTAG** when using the native USB connector.

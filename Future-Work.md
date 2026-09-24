@@ -1,10 +1,10 @@
 # Future Work
 
-Release 0.5.1 is feature-complete for its qualified targets. The items below are non-blocking research or possible future extensions.
+Release `0.5.2-rc.4 / Build 186` is the current release-candidate baseline. The latest stable public release remains `0.5.1 / Build 172` until 0.5.2 is promoted to final.
 
 ## Additional orientation sensors
 
-The common automatic-orientation engine and MatrixPortal S3 LIS3DH backend are implemented in 0.5.1. A future backend may add MPU-6050 / GY-521 support through `IDOTMATRIX_ACCEL_DRIVER_MPU6050` while reusing the same normalized X/Y/Z interface, stability logic and `IDOTMATRIX_ACCEL_MOUNT_ROTATION` compensation.
+The common automatic-orientation engine, MatrixPortal S3 LIS3DH backend and the tested ESP32-C3 / ICM-20689 shared-I2C path are hardware-qualified. The MPU-6050 compatibility path remains implemented but unqualified. Future sensors should reuse the same normalized X/Y/Z interface, stability logic and `IDOTMATRIX_ACCEL_MOUNT_ROTATION` compensation.
 
 ## iOS compatibility research
 
@@ -28,7 +28,10 @@ Useful future work includes:
 
 - qualify more logical/physical scaling combinations;
 - validate additional ESP32 boards and panels;
-- implement and qualify the planned MPU-6050 / GY-521 backend;
+- qualify additional ICM-20689 board/wiring combinations only where they materially differ from the tested ESP32-C3 shared-I2C setup;
+- evaluate additional RTC backends only when real hardware is available; keep the qualified DS3231 path stable;
+- qualify the supplied GY-521 / MPU-6050 candidate by confirming its runtime `WHO_AM_I` and exercising the implemented MPU-6050 path;
+- add additional sensor backends through the existing abstraction.
 - revisit PSRAM placement only if a real future workload requires it.
 
 ## Documentation discipline

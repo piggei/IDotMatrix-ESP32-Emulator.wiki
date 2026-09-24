@@ -61,7 +61,7 @@ All feature geometry is authored against the logical iDotMatrix canvas. The fina
 - Alarm/Program media and metadata — persistent where implemented by emulator policy;
 - Preset/Default — volatile;
 - live display state — runtime;
-- time — runtime unless optional RTC support is enabled.
+- time — volatile after BLE synchronization unless the optional DS3231 backend is enabled; a valid RTC persists time across MCU reboot.
 
 ## Media safety
 
@@ -76,7 +76,7 @@ LEVEL/FFT traffic has its own fixed-frame stream assembler. Ordinary FA02 packet
 The firmware embeds both release and build:
 
 ```text
-IDOTMATRIX_FW=0.5.1-B172
+IDOTMATRIX_FW=0.5.2-rc.4-B186
 ```
 
 The release identifies the public version while the build identifies the exact source state.

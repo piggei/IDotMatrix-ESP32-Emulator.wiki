@@ -27,10 +27,16 @@ Validated representative areas include BLE connection, Device Info, brightness/p
 | Logical profile | 16x16 (`screenType=0x01`) |
 | Physical output | 16x16 WS2812 |
 | Data pin | GPIO4 |
+| Buzzer | Three-wire passive low-level-trigger module, GPIO3 / 2000 Hz — hardware-qualified |
+| RTC | DS3231 + AT24C32 board on shared GPIO1/GPIO2 bus — DS3231 RTC path hardware-qualified; EEPROM unused |
 | PlatformIO environment | `esp32c3_ws2812_16` |
 | Status | **Qualified** |
 
 This target validates the compact native 16x16 path without requiring PSRAM or HUB75 support.
+
+### ESP32-C3 + external ICM-20689 on shared I2C
+
+The same ESP32-C3 target has also been physically validated with the external ICM-20689 orientation sensor while the I2C bus is shared with the gesture sensor. The ICM-20689 was selected through the local hardware configuration, auto-probed at `0x68/0x69`, and automatic rotation operated correctly. This qualifies the **ICM-20689 backend on the tested ESP32-C3 shared-bus configuration**; it does not automatically qualify every board/wiring combination using the same sensor.
 
 ## Classic ESP32 + WS2812 diagnostic target
 

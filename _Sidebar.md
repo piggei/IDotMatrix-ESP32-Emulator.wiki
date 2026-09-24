@@ -1,14 +1,16 @@
-**iDotMatrix ESP32 Emulator 0.5.1**
+**iDotMatrix ESP32 Emulator 0.5.2-rc.4 / B186**
 
 - [[Home]]
 - [[Getting Started]]
 - **Hardware**
   - [[Supported Hardware]]
+  - [[Hardware Modules]]
   - [[Controller Boards]]
   - [[LED Matrices]]
   - [[Peripherals]]
   - [[Tested Combinations]]
   - [[Hardware Compatibility Report]]
+  - [[Hardware Configuration]]
 - **Firmware**
   - [[Display and Resolution Model]]
   - [[Orientation Sensor]]

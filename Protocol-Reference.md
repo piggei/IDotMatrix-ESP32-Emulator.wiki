@@ -1,6 +1,6 @@
 # Protocol Reference
 
-This page summarizes the protocol subset implemented by **iDotMatrix ESP32 Emulator 0.5.1**. It documents confirmed behavior and explicit emulator policy; it does not claim that every command of every original iDotMatrix model is known.
+This page summarizes the protocol subset implemented by **iDotMatrix ESP32 Emulator 0.5.2-rc.4**. It documents confirmed behavior and explicit emulator policy; it does not claim that every command of every original iDotMatrix model is known.
 
 For uncertain fields, original-device observations and raw captures take precedence over interpretation.
 
@@ -27,7 +27,7 @@ Implemented `SCREEN_TYPE` values:
 The emulator's internal build number is not encoded in this app-facing Device Info packet. The exact firmware state is instead exposed by the source/runtime signature, for example:
 
 ```text
-IDOTMATRIX_FW=0.5.1-B172
+IDOTMATRIX_FW=0.5.2-rc.4-B186
 ```
 
 ## Time synchronization
@@ -42,7 +42,7 @@ ACK:
 05 00 01 80 01
 ```
 
-The software clock remains valid while the emulator remains powered. Optional RTC support can persist time independently, but that is an emulator extension rather than original 64x64 behavior.
+The software clock remains valid while the emulator remains powered. The emulator can also persist time through a hardware-qualified DS3231 RTC. A valid app time-sync updates both the volatile software clock and, by default, the DS3231; RTC persistence is an emulator extension rather than original 64x64 behavior.
 
 ## Screen power
 
