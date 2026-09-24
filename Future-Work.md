@@ -1,6 +1,6 @@
 # Future Work
 
-Release `0.5.2-rc.4 / Build 186` is the current release-candidate baseline. The latest stable public release remains `0.5.1 / Build 172` until 0.5.2 is promoted to final.
+Release `0.5.2-rc.4 / Build 187` is the current release-candidate baseline. The latest stable public release remains `0.5.1 / Build 172` until 0.5.2 is promoted to final.
 
 ## Additional orientation sensors
 

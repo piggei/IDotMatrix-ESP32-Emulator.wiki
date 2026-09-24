@@ -13,7 +13,7 @@ The current release candidate is:
 ```text
 Release: 0.5.2-rc.4
 Build:   186
-Firmware signature: IDOTMATRIX_FW=0.5.2-rc.4-B186
+Firmware signature: IDOTMATRIX_FW=0.5.2-rc.4-B187
 ```
 
 The latest stable public release remains `0.5.1 / Build 172`.
@@ -47,7 +47,7 @@ The latest stable public release remains `0.5.1 / Build 172`.
 
 ## Current release-candidate status
 
-Release `0.5.2-rc.4 / Build 186` is a documentation-focused successor to RC3/B185. Runtime behavior is intentionally unchanged apart from the release/build signature. RC4 records the exact peripheral modules now used or under qualification: the hardware-qualified three-wire passive low-level-trigger buzzer on GPIO3, the hardware-qualified DS3231 + AT24C32 board (RTC portion used by firmware), and the vendor-described GY-521 / MPU-6050 candidate whose backend remains implemented but not yet hardware-qualified.
+Release `0.5.2-rc.4 / Build 187` is the corrected RC4 documentation package and supersedes B186, which accidentally omitted the pre-existing controller-board and LED-matrix photographs. Runtime behavior remains based on RC3/B185. Runtime behavior is intentionally unchanged apart from the release/build signature. RC4 records the exact peripheral modules now used or under qualification: the hardware-qualified three-wire passive low-level-trigger buzzer on GPIO3, the hardware-qualified DS3231 + AT24C32 board (RTC portion used by firmware), and the vendor-described GY-521 / MPU-6050 candidate whose backend remains implemented but not yet hardware-qualified.
 
 The two main hardware-qualified targets are:
 

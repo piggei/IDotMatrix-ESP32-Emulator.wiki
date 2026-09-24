@@ -1,5 +1,9 @@
 # Development History
 
+## 0.5.2-rc.4 / Build 187
+
+Build 187 corrects RC4 packaging/documentation only. It restores the controller-board and LED-matrix reference photographs accidentally omitted from Build 186 while retaining the new peripheral-module catalog. Runtime behavior is unchanged apart from the build signature.
+
 ## 0.5.2-rc.4 / Build 186
 
 - Documentation-focused release candidate built on the RC3/B185 runtime.

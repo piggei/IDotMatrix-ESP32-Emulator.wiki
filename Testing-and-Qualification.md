@@ -1,6 +1,6 @@
 # Testing and Qualification
 
-Release `0.5.2-rc.4 / Build 186` is the current release-candidate baseline. The latest stable public release remains `0.5.1 / Build 172` until the 0.5.2 line is promoted to final.
+Release `0.5.2-rc.4 / Build 187` is the current release-candidate baseline. The latest stable public release remains `0.5.1 / Build 172` until the 0.5.2 line is promoted to final.
 
 ## Hardware-qualified targets
 
@@ -71,11 +71,11 @@ The following are not RC4 blockers:
 
 ## Packaging policy
 
-The RC source package contains no `.pio` output, cache directory, local `IDotMatrixUserConfig.h`, temporary diagnostics or generated firmware binary. Public documentation is maintained in English and current release/build identifiers are `0.5.2-rc.4 / Build 186`.
+The RC source package contains no `.pio` output, cache directory, local `IDotMatrixUserConfig.h`, temporary diagnostics or generated firmware binary. Public documentation is maintained in English and current release/build identifiers are `0.5.2-rc.4 / Build 187`.
 
 ## Final RC smoke-test gate
 
-Repository-level static checks and protocol verification do not replace an on-device test of Build 186. Before publishing prebuilt firmware, exercise at least boot/BLE, RTC cold boot, Clock persistence, buzzer, representative media/TEXT, normal RAW/GIF Bulk, full-raster Graffiti and the relevant orientation path for the target hardware.
+Repository-level static checks and protocol verification do not replace an on-device test of Build 187. Before publishing prebuilt firmware, exercise at least boot/BLE, RTC cold boot, Clock persistence, buzzer, representative media/TEXT, normal RAW/GIF Bulk, full-raster Graffiti and the relevant orientation path for the target hardware.
 
 ## Exact module references
 

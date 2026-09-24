@@ -27,7 +27,7 @@ Implemented `SCREEN_TYPE` values:
 The emulator's internal build number is not encoded in this app-facing Device Info packet. The exact firmware state is instead exposed by the source/runtime signature, for example:
 
 ```text
-IDOTMATRIX_FW=0.5.2-rc.4-B186
+IDOTMATRIX_FW=0.5.2-rc.4-B187
 ```
 
 ## Time synchronization

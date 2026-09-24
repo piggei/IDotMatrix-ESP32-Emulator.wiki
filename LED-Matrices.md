@@ -4,6 +4,8 @@ The emulator supports two physical output families: individually addressable WS2
 
 ## 64x64 HUB75 RGB panel
 
+![64x64 HUB75 panel](images/hub75-64x64-smd2121.jpg)
+
 
 > **Project status:** Qualified with MatrixPortal ESP32-S3
 
@@ -19,6 +21,8 @@ Reference characteristics used by the project:
 The emulator uses a fixed MatrixPortal pin mapping encoded by the qualified build profile. Brightness is applied through the HUB75 output-enable/PWM path rather than by destructively modifying framebuffer colors.
 
 ## 16x16 WS2812 matrix
+
+![16x16 WS2812 matrix](images/ws2812b-16x16-eco.png)
 
 
 > **Project status:** Qualified with ESP32-C3

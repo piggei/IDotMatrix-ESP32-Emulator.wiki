@@ -4,6 +4,8 @@ This page catalogs controller boards independently from the display connected to
 
 ## Adafruit MatrixPortal ESP32-S3
 
+![Adafruit MatrixPortal S3](images/adafruit-matrixportal-s3.jpg)
+
 
 > **Project status:** Qualified / primary 64x64 platform
 
@@ -34,6 +36,8 @@ The MatrixPortal S3 is the main reference controller for the large-panel emulato
 The board includes an LIS3DH accelerometer. Release 0.5.1 uses it for hardware-qualified automatic display orientation. The repository also provides `matrixportal_s3_hub75_64_icm20689` for an external ICM-20689 on the MatrixPortal I2C bus; that specific combination is not separately qualified. See [[Orientation Sensor]].
 
 ## ESP32-C3
+
+![ESP32-C3 SuperMini](images/esp32-c3-supermini.jpg)
 
 
 > **Project status:** Qualified for the native 16x16 WS2812 path
