@@ -1,6 +1,6 @@
 # Protocol Reference
 
-This page summarizes the protocol subset implemented by **iDotMatrix ESP32 Emulator 0.5.2-rc.4**. It documents confirmed behavior and explicit emulator policy; it does not claim that every command of every original iDotMatrix model is known.
+This page summarizes the protocol subset implemented by **iDotMatrix ESP32 Emulator 0.5.2**. It documents confirmed behavior and explicit emulator policy; it does not claim that every command of every original iDotMatrix model is known.
 
 For uncertain fields, original-device observations and raw captures take precedence over interpretation.
 
@@ -27,7 +27,7 @@ Implemented `SCREEN_TYPE` values:
 The emulator's internal build number is not encoded in this app-facing Device Info packet. The exact firmware state is instead exposed by the source/runtime signature, for example:
 
 ```text
-IDOTMATRIX_FW=0.5.2-rc.4-B187
+IDOTMATRIX_FW=0.5.2-B190
 ```
 
 ## Time synchronization

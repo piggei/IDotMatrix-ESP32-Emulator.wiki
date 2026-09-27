@@ -1,4 +1,4 @@
-**iDotMatrix ESP32 Emulator 0.5.2-rc.4 / B187**
+**iDotMatrix ESP32 Emulator 0.5.2 / B190**
 
 - [[Home]]
 - [[Getting Started]]

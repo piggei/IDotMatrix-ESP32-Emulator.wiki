@@ -1,3 +1,37 @@
+## 0.5.2 / Build 190
+
+Stable tooling/package correction that supersedes Build 189. Firmware runtime behavior is unchanged apart from the build identifier.
+
+- Stable 0.5.2 release identity: `IDOTMATRIX_FW=0.5.2-B190`.
+- Repository update tests now run through the checked-in standard-library-only `tests/run_tests.py` runner.
+- `pytest` is no longer required in the PlatformIO Python environment.
+- Regression coverage locks the dependency-free updater behavior.
+- Complete controller, matrix and peripheral image catalog preserved.
+
+## 0.5.2 / Build 189
+
+Stable release promoted from the hardware-smoke-tested Build 188 baseline. Runtime behavior is unchanged from Build 188 apart from the release/build identity. Current documentation is consolidated around the stable release, while the release-candidate and development chronology remains below for historical traceability.
+
+- Stable 0.5.2 release identity: `IDOTMATRIX_FW=0.5.2-B189`.
+- External-audit code/documentation findings completed before promotion.
+- ESP32-C3 post-hardening smoke tests passed for TEXT, Alarm, Carousel and Clock.
+- Complete controller, matrix and peripheral image catalog preserved.
+
+# Release Candidate History
+
+## 0.5.2-rc.5 / Build 188
+
+Hardening candidate following RC4/B187.
+
+- Fixed the malformed-TEXT minimum-length out-of-bounds read.
+- Replaced the software fallback clock `millis()` epoch with a 64-bit ESP timer timebase.
+- Added explicit `IDOTMATRIX_ACCEL_DRIVER_NONE` profile override.
+- Pinned Adafruit LIS3DH to version 1.3.0.
+- Hardened repository update/build cache handling and added host regression coverage.
+- Closed the passive low-trigger buzzer electrical-idle qualification on ESP32-C3: correct operation and no idle heating.
+- Confirmed Alarm and Program/Schedule persistence after app disconnect/reset, Carousel-first boot, Countdown and connection buzzer behavior, RTC hot recovery, and screen-off fallback without Carousel/RTC.
+- Preserved all controller, matrix and peripheral reference images.
+
 # Development History
 
 ## 0.5.2-rc.4 / Build 187

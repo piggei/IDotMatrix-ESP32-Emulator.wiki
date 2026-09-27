@@ -76,7 +76,7 @@ LEVEL/FFT traffic has its own fixed-frame stream assembler. Ordinary FA02 packet
 The firmware embeds both release and build:
 
 ```text
-IDOTMATRIX_FW=0.5.2-rc.4-B187
+IDOTMATRIX_FW=0.5.2-B190
 ```
 
 The release identifies the public version while the build identifies the exact source state.

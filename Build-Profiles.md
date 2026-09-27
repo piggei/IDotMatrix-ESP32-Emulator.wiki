@@ -127,6 +127,8 @@ The repository includes `update_idotmatrix_emulator.sh`, which can synchronize a
 
 On MatrixPortal S3 it intentionally does **not** wait for the Espressif JTAG identity before starting the upload, because that USB identity appears only after the programming transition has begun.
 
+Before source synchronization, the helper runs the checked-in `tests/run_tests.py` regression gate. It uses only the Python standard library; `pytest` is optional and is not required in the PlatformIO Python environment.
+
 ## Local hardware override layer
 
 Sensor-related profile flags use `IDOTMATRIX_DEFAULT_*` fallbacks. If `src/IDotMatrixUserConfig.h` is present, its explicit backend, address and mount-rotation values take precedence. SDA/SCL can also be defined there.

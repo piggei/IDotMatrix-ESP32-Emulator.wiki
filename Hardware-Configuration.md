@@ -25,15 +25,19 @@ Configuration is resolved in this order:
 
 ## Backend selection
 
-Select no more than one backend:
+Select one backend, or explicitly suppress the profile fallback:
 
 ```cpp
+#define IDOTMATRIX_ACCEL_DRIVER_NONE
+// or
 #define IDOTMATRIX_ACCEL_DRIVER_LIS3DH
 // or
 #define IDOTMATRIX_ACCEL_DRIVER_ICM20689
 // or
 #define IDOTMATRIX_ACCEL_DRIVER_MPU6050
 ```
+
+`IDOTMATRIX_ACCEL_DRIVER_NONE` disables an accelerometer backend otherwise supplied by the selected PlatformIO profile. It cannot be combined with a real backend.
 
 ## I2C pins
 

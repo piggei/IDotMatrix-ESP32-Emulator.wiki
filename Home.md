@@ -1,4 +1,4 @@
-# iDotMatrix ESP32 Emulator 0.5.2-rc.4
+# iDotMatrix ESP32 Emulator 0.5.2
 
 Welcome to the Wiki for the **iDotMatrix ESP32 Emulator**.
 
@@ -8,15 +8,15 @@ The project is standalone ESP32 firmware that emulates an iDotMatrix BLE display
   <img src="images/idotmatrix-esp32-demo.jpg" alt="iDotMatrix ESP32 Emulator" width="700">
 </p>
 
-The current release candidate is:
+The current stable release is:
 
 ```text
-Release: 0.5.2-rc.4
-Build:   186
-Firmware signature: IDOTMATRIX_FW=0.5.2-rc.4-B187
+Release: 0.5.2
+Build:   189
+Firmware signature: IDOTMATRIX_FW=0.5.2-B190
 ```
 
-The latest stable public release remains `0.5.1 / Build 172`.
+`0.5.2 / Build 190` is the current stable public release.
 
 ## Start here
 
@@ -47,7 +47,7 @@ The latest stable public release remains `0.5.1 / Build 172`.
 
 ## Current release-candidate status
 
-Release `0.5.2-rc.4 / Build 187` is the corrected RC4 documentation package and supersedes B186, which accidentally omitted the pre-existing controller-board and LED-matrix photographs. Runtime behavior remains based on RC3/B185. Runtime behavior is intentionally unchanged apart from the release/build signature. RC4 records the exact peripheral modules now used or under qualification: the hardware-qualified three-wire passive low-level-trigger buzzer on GPIO3, the hardware-qualified DS3231 + AT24C32 board (RTC portion used by firmware), and the vendor-described GY-521 / MPU-6050 candidate whose backend remains implemented but not yet hardware-qualified.
+Release `0.5.2 / Build 190` is the current stable package. It preserves the hardware-qualified runtime established before final promotion and supersedes Build 189 only to make the repository update test gate dependency-free: the updater now runs the checked-in standard-library-only regression runner and no longer requires pytest. The 0.5.2 line fixes the TEXT minimum-length parser guard, moves the software fallback clock to a 64-bit monotonic timebase, adds an explicit accelerometer-disable override, pins the LIS3DH dependency, hardens the update workflow, and records the completed ESP32-C3 hardware qualification checks. The controller-board, LED-matrix and peripheral-module image catalog is preserved.
 
 The two main hardware-qualified targets are:
 
@@ -58,8 +58,8 @@ The two main hardware-qualified targets are:
 
 The project deliberately uses two version values:
 
-- **release** — the public software version, for example `0.5.2-rc.4`;
-- **build** — the exact internal source state, for example `186`.
+- **release** — the public software version, for example `0.5.2`;
+- **build** — the exact internal source state, for example `189`.
 
 This makes hardware reports and protocol captures traceable to an exact firmware state without turning every internal build into a public release.
 

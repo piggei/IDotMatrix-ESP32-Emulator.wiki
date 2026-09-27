@@ -1,6 +1,6 @@
 # Getting Started
 
-This page describes the primary installation path for the standalone **iDotMatrix ESP32 Emulator 0.5.2-rc.4 / Build 187**.
+This page describes the primary installation path for the standalone **iDotMatrix ESP32 Emulator 0.5.2 / Build 190**.
 
 ## Choose a qualified target
 
