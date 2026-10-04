@@ -18,7 +18,7 @@ Reference characteristics used by the project:
 - output backend: `ESP32-HUB75-MatrixPanel-DMA`;
 - native logical profile: 64x64 (`screenType=0x04`).
 
-The emulator uses a fixed MatrixPortal pin mapping encoded by the qualified build profile. Brightness is applied through the HUB75 output-enable/PWM path rather than by destructively modifying framebuffer colors.
+The emulator has separate qualified HUB75 pin mappings for MatrixPortal S3 and Waveshare ESP32-S3 RGB Matrix, selected by the build profile. Brightness is applied through the HUB75 output-enable/PWM path rather than by destructively modifying framebuffer colors.
 
 ## 16x16 WS2812 matrix
 
@@ -45,3 +45,6 @@ See [[Display and Resolution Model]].
 ## Power
 
 LED matrices can draw substantial current at high brightness. The controller board should not be treated as the power source for a large panel. Use a correctly sized supply, appropriate wire gauge and a common ground between controller and matrix.
+
+
+The Waveshare 64x64 physical panel is hardware-qualified with logical 16x16, 32x32 and 64x64 profiles. See [[Build Profiles]] and [[Display and Resolution Model]].

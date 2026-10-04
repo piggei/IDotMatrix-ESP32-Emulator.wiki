@@ -1,85 +1,41 @@
 # Troubleshooting
 
-## The official app does not find the emulator
+## Waveshare: blank panel or repeated USB reset during early bring-up
 
-Check:
+Use the checked-in Waveshare PlatformIO profile. RC1 depends on the qualified `esp32s3camlcd` + `opi_opi` + Tasmota 2026.05.50 baseline and the WLED-qualified HUB75 pin map. Do not substitute an arbitrary generic S3 board definition or partition table.
 
-- that the firmware booted without an early exception;
-- BLE advertising is active;
-- the intended PlatformIO environment was actually flashed;
-- another phone is not already connected;
-- the board has not remained in programming/JTAG mode after upload.
+## `nimble_host` stack-canary during Carousel replacement
 
-## The app connects but the matrix stays black
+RC1 Waveshare profiles compile NimBLE with an 8 KiB host-task stack and keep filesystem-heavy static-image publication off the BLE callback. If a custom build removes either safeguard, repeated Device Assets replacement must be re-qualified.
 
-Check:
-
-- `screenOn` state and brightness;
-- physical panel power;
-- correct backend/profile build;
-- MatrixPortal HUB75 pin mapping or WS2812 data pin;
-- logical profile versus expected app content;
-- whether a GIF/media transfer failed CRC or filesystem publication.
-
-Start with a Solid command before testing complex media.
-
-## MatrixPortal upload/monitor confusion
-
-Programming and runtime use different USB identities. Run:
-
-```bash
-pio run -e matrixportal_s3_hub75_64 -t upload
-```
-
-first, then wait for the normal Adafruit runtime serial endpoint before opening the monitor.
-
-## ESP32-C3 tries to compile HUB75/Adafruit_GFX
-
-Use the supplied `esp32c3_ws2812_16` environment. It intentionally overrides `lib_deps` and excludes `ESP32-HUB75-MatrixPanel-DMA`.
-
-## FFT effect freezes the device
-
-This was a historical transport bug fixed before 0.5.0. The current release retains the dedicated 21-byte FFT stream assembler that preserves partial next frames across BLE writes.
-
-If the problem occurs on the current release, confirm the embedded signature:
+Check for:
 
 ```text
-IDOTMATRIX_FW=0.5.2-B190
+MYNEWT_VAL_NIMBLE_HOST_TASK_STACK_SIZE=8192
 ```
 
-and capture raw FA02 serial diagnostics.
+and avoid adding large local diagnostic buffers or blocking filesystem work to the BLE callback path.
 
-## Live TEXT is replaced after a few seconds
+## First Carousel image appears static and is skipped in older builds
 
-The current release retains the ownership rule introduced in 0.5.1: live TEXT stops active Preset playback and cancels active/pending Carousel playback. If TEXT is still overwritten, verify that the current firmware signature is running and capture the mode/packet sequence.
+The official app can send a static Device Assets entry as Bulk type `0x02` containing PNG, not as a one-frame GIF. The captured 64x64 case was an 11296-byte, 8-bit RGBA PNG with `imageIndex=0`. RC1 supports this representation.
 
-## GIF upload fails
+## Carousel closes too early during upload
 
-Check:
+The official app can pause for several seconds between assets. RC1 uses an 8-second idle settle window. Custom builds with a shorter timeout can misclassify later GIF/TEXT items as live media.
 
-- free LittleFS space;
-- declared payload size;
-- CRC32;
-- logical GIF dimensions;
-- that an empty filesystem image was not accidentally uploaded;
-- serial logs for media abort or storage errors.
+## OTA button enters bootloader instead of maintenance mode
 
-## Stored Carousel disappeared
+GPIO0 is a boot strap. Start the firmware normally first, then press/hold BOOT. Holding GPIO0 low during reset/power-up can invoke the ROM boot mode instead of the running firmware's OTA trigger.
 
-A device-state reset intentionally removes emulator-owned Carousel content. A normal reboot should preserve it.
+## RTC not found on Waveshare
 
-## Preset disappeared after reboot
+This is expected in RC1 if you are referring to the board's PCF85063. The Waveshare onboard RTC is outside the qualified release scope. DS3231 support belongs to the external/shared-I2C backend used on the C3 reference path.
 
-Expected. Preset/Default is intentionally volatile and is not restored after reboot/reset.
+## GY-521 identity does not match documentation
 
-## Clock time is wrong after power cycle
+Treat runtime `WHO_AM_I` as authoritative. Visually similar GY-521 boards may contain different MPU-family silicon. The exact supplied MPU-6050 candidate board is not yet physically qualified by RC1.
 
-On targets without an RTC backend, the emulator relies on BLE time synchronization after power loss. The ESP32-C3 reference profile enables the DS3231 backend by default; if Clock time is wrong after a power cycle, check that the RTC is present at `0x68`, SDA/SCL are GPIO1/GPIO2 for the reference wiring, the oscillator-stop/time-valid state is clear, and `IDOTMATRIX_RTC_TYPE` has not been disabled by local configuration. A valid app time-sync writes the DS3231, and an unavailable configured RTC is retried every 60 seconds.
+## Build succeeds but behavior differs from the Wiki
 
-## Colors or orientation are wrong
-
-Verify the physical panel mapping and the app-controlled 180-degree flip setting. On MatrixPortal S3, also check LIS3DH initialization and `IDOTMATRIX_ACCEL_MOUNT_ROTATION`. The current release applies automatic orientation only at the final output mapping stage; see [[Orientation Sensor]].
-
-## RTC / shared-I2C conflict
-
-The DS3231 backend uses fixed address `0x68`. If an ICM-20689/MPU-family sensor is physically strapped to `0x68` on the same GPIO1/GPIO2 bus, both devices cannot coexist. Move the accelerometer to `0x69` (AD0 high where supported) or remove one of the conflicting devices. Address auto-probe tries `0x69` first when the DS3231 backend is enabled.
+Verify the selected PlatformIO environment and any local `src/IDotMatrixUserConfig.h`. Local overrides take precedence over profile defaults. See [[Compile Time Configuration]].

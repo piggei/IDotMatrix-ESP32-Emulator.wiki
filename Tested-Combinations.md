@@ -1,58 +1,66 @@
 # Tested Combinations
 
-This page lists complete hardware combinations actually exercised by the project.
+This page lists complete hardware combinations and feature paths explicitly exercised on physical hardware.
 
-## MatrixPortal ESP32-S3 + 64x64 HUB75
+## Waveshare ESP32-S3 RGB Matrix + 64x64 HUB75
 
 | Item | Value |
-|---|---|
+| --- | --- |
+| Controller | Waveshare ESP32-S3 RGB Matrix |
+| MCU | ESP32-S3-N32R16 |
+| Flash / PSRAM | 32 MB / 16 MB |
+| Physical matrix | 64x64 RGB HUB75 |
+| Logical profiles | 16x16, 32x32, 64x64 |
+| Status | **Qualified** |
+
+Qualified RC1 paths include:
+
+- native HUB75 output and BLE;
+- all three logical scaling profiles;
+- maintenance OTA and interrupted-upload recovery;
+- whole-GIF PSRAM staging, compressed-source cache and one-item prefetch;
+- transactional Carousel replacement and boot rollback;
+- atomic Preset replacement with disconnect recovery;
+- static PNG Device Assets and mixed PNG/GIF/TEXT Carousel playback;
+- repeated Carousel replacement with 8 KiB NimBLE host stack;
+- BOOT short reboot / long OTA behavior;
+- ES8311/I2S notification audio.
+
+## Adafruit MatrixPortal ESP32-S3 + 64x64 HUB75
+
+| Item | Value |
+| --- | --- |
 | Controller | Adafruit MatrixPortal ESP32-S3 |
-| MCU | ESP32-S3 |
 | Flash / PSRAM | 8 MB / 2 MB |
-| Matrix | 64x64 RGB HUB75 |
-| Scan | 1/32 |
-| Logical profile | 64x64 (`screenType=0x04`) |
-| Physical output | 64x64 HUB75 |
-| PlatformIO environment | `matrixportal_s3_hub75_64` |
+| Matrix | 64x64 HUB75, 1/32 scan |
+| Logical profile | 64x64 |
+| Environment | `matrixportal_s3_hub75_64` |
 | Status | **Qualified** |
 
-Validated representative areas include BLE connection, Device Info, brightness/power/rotation, Clock, TEXT, images/GIF, Carousel, Preset, Alarm, Program/Schedule, Countdown, Stopwatch, Scoreboard and LEVEL/FFT Audio/Rhythm.
+Representative validated areas include BLE connection, Device Info, brightness/power/rotation, Clock, TEXT, image/GIF, Carousel, Preset, Alarm, Program/Schedule, timers and Audio/Rhythm visualization.
 
-## ESP32-C3 + 16x16 WS2812
+## ESP32-C3 + 16x16 WS2812 + DS3231 + passive buzzer
 
 | Item | Value |
-|---|---|
-| Controller | ESP32-C3 development board |
+| --- | --- |
+| Controller | ESP32-C3 |
 | Matrix | 16x16 WS2812 |
-| Logical profile | 16x16 (`screenType=0x01`) |
-| Physical output | 16x16 WS2812 |
-| Data pin | GPIO4 |
-| Buzzer | Three-wire passive low-level-trigger module, GPIO3 / 2000 Hz — hardware-qualified |
-| RTC | DS3231 + AT24C32 board on shared GPIO1/GPIO2 bus — DS3231 RTC path hardware-qualified; EEPROM unused |
-| PlatformIO environment | `esp32c3_ws2812_16` |
+| Data GPIO | 4 |
+| Buzzer | passive low-level-trigger, GPIO3 / 2000 Hz |
+| RTC | DS3231 `0x68`, shared GPIO1/GPIO2 I2C |
+| Environment | `esp32c3_ws2812_16` |
 | Status | **Qualified** |
 
-This target validates the compact native 16x16 path without requiring PSRAM or HUB75 support.
+Physical evidence includes persistent Alarm and Program/Schedule operation after app disconnect/reset, Carousel-first boot priority, RTC Clock fallback, Countdown buzzer, BLE connection beep and RTC hot recovery.
 
-### ESP32-C3 + external ICM-20689 on shared I2C
+## ESP32-C3 + external ICM-20689
 
-The same ESP32-C3 target has also been physically validated with the external ICM-20689 orientation sensor while the I2C bus is shared with the gesture sensor. The ICM-20689 was selected through the local hardware configuration, auto-probed at `0x68/0x69`, and automatic rotation operated correctly. This qualifies the **ICM-20689 backend on the tested ESP32-C3 shared-bus configuration**; it does not automatically qualify every board/wiring combination using the same sensor.
+The ICM-20689 backend has been physically validated on ESP32-C3 with the shared I2C bus. This qualifies the backend on that controller family; it does not automatically qualify every board/wiring combination.
 
-## Classic ESP32 + WS2812 diagnostic target
+## MatrixPortal + external ICM-20689
 
-| Item | Value |
-|---|---|
-| Controller | Classic ESP32 |
-| Logical profile | 32x32 |
-| Physical output | 16x16 WS2812 |
-| Data pin | GPIO17 |
-| Environment | `ios_compat_esp32_ws2812_32` |
-| Status | **Experimental / diagnostic** |
+The environment exists, but the exact combination remains **implemented / not separately qualified**.
 
-The profile is retained primarily for isolated iOS/RCSP research and is not a release-qualification target.
+## Classic ESP32 iOS diagnostic profile
 
-## Other scaling combinations
-
-The renderer supports 16x16, 32x32 and 64x64 logical canvases independently from physical panel size. Not every possible logical/physical combination has been separately hardware-qualified.
-
-A combination should not be promoted to **Qualified** solely because the scaler is known to work on another target.
+`ios_compat_esp32_ws2812_32` is retained for protocol research. It is not part of the main RC physical gate.

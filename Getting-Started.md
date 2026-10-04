@@ -1,121 +1,112 @@
 # Getting Started
 
-This page describes the primary installation path for the standalone **iDotMatrix ESP32 Emulator 0.5.2 / Build 190**.
+This page describes the recommended installation path for **iDotMatrix ESP32 Emulator 0.6.0-rc.1**.
 
-## Choose a qualified target
+## Choose a target
 
-The easiest starting points are:
+### Waveshare ESP32-S3 RGB Matrix + 64x64 HUB75
 
-### MatrixPortal S3 / HUB75 64x64
+Primary/default RC1 target:
 
-- Adafruit MatrixPortal ESP32-S3
-- 64x64 RGB HUB75 panel, 1/32 scan
-- 8 MB flash / 2 MB PSRAM
-- PlatformIO environment: `matrixportal_s3_hub75_64`
+```text
+waveshare_s3_rgbmatrix_64x64
+```
 
-### ESP32-C3 / WS2812 16x16
+Alternative logical profiles on the same physical panel:
 
-- ESP32-C3 development board
-- 16x16 WS2812 matrix
-- data pin GPIO4 in the supplied profile
-- PlatformIO environment: `esp32c3_ws2812_16`
-- shared I2C: SDA GPIO1 / SCL GPIO2
-- hardware-qualified DS3231 RTC at `0x68` with 60-second recovery retry
+```text
+waveshare_s3_rgbmatrix_16x16
+waveshare_s3_rgbmatrix_32x32
+```
 
-See [[Tested Combinations]] for the configurations actually exercised on real hardware.
+### Adafruit MatrixPortal ESP32-S3 + 64x64 HUB75
+
+Established qualified target:
+
+```text
+matrixportal_s3_hub75_64
+```
+
+### ESP32-C3 + 16x16 WS2812
+
+Qualified compact target:
+
+```text
+esp32c3_ws2812_16
+```
+
+See [[Supported Hardware]] and [[Tested Combinations]].
 
 ## Requirements
 
 Install:
 
-- Git, if you are cloning the repository;
-- Python/PlatformIO Core or a PlatformIO-enabled IDE;
-- a data-capable USB cable;
+- Git if cloning the repository;
+- PlatformIO Core or a PlatformIO-enabled IDE;
+- a data-capable USB connection;
 - a correctly powered LED matrix.
 
-The reference toolchain is encoded in `platformio.ini`, so PlatformIO is the recommended build method.
+PlatformIO is recommended because `platformio.ini` pins the required board/toolchain/library policy.
 
-## Build the MatrixPortal target
-
-From the repository root:
+## Build the default RC1 target
 
 ```bash
-pio run -e matrixportal_s3_hub75_64
+pio run -e waveshare_s3_rgbmatrix_64x64
 ```
 
-Upload:
+Initial USB flash:
 
 ```bash
-pio run -e matrixportal_s3_hub75_64 -t upload
+pio run -e waveshare_s3_rgbmatrix_64x64 -t upload
 ```
 
 Monitor:
 
 ```bash
-pio device monitor -e matrixportal_s3_hub75_64
+pio device monitor -e waveshare_s3_rgbmatrix_64x64
 ```
 
-## Build with an external ICM-20689 on MatrixPortal
-
-Connect the module to the MatrixPortal I2C bus and build the qualification profile:
-
-```bash
-pio run -e matrixportal_s3_hub75_64_icm20689
-pio run -e matrixportal_s3_hub75_64_icm20689 -t upload
-```
-
-The profile auto-probes sensor addresses `0x68` and `0x69`. The ICM-20689 backend itself is qualified on ESP32-C3; this MatrixPortal/external-sensor combination is not separately qualified. Enable diagnostics locally if needed. See [[Orientation Sensor]] before changing mount rotation or I2C pin overrides.
-
-## Build the ESP32-C3 target
-
-```bash
-pio run -e esp32c3_ws2812_16
-pio run -e esp32c3_ws2812_16 -t upload
-```
-
-
-### ESP32-C3 RTC note
-
-The C3 profile enables DS3231 support by default. If an ICM-20689/MPU-family accelerometer is also attached to the same GPIO1/GPIO2 bus, that sensor must use address `0x69` because the DS3231 is fixed at `0x68`.
+After the initial flash, the Waveshare target also supports [[OTA Firmware Update]].
 
 ## First connection
 
-After boot:
+1. Power the controller and matrix correctly.
+2. Let the firmware complete normal startup.
+3. Open the official iDotMatrix app.
+4. Scan and connect to the emulator.
+5. Confirm the logical device profile is the expected 16x16, 32x32 or 64x64 identity.
+6. Test brightness and screen power.
+7. Send a simple Solid or TEXT command.
+8. Test a single image/GIF.
+9. Test Carousel/Preset only after the basic path is confirmed.
 
-1. power the matrix and controller correctly;
-2. open the official iDotMatrix application;
-3. scan for the emulator's BLE device;
-4. connect and confirm that Device Info identifies the expected logical display profile;
-5. test brightness and screen power;
-6. send a simple Solid or TEXT command;
-7. test one image/GIF before moving to Carousel, Alarm or Program media.
+## Waveshare notes
 
-## MatrixPortal S3 reference pinout
+- The default target uses native USB CDC.
+- A short BOOT press after startup performs a software reboot.
+- Holding BOOT for at least two seconds starts OTA maintenance.
+- Do not hold GPIO0 low during reset unless deliberately entering bootloader mode.
+- The board's PCF85063, QMI8658, SHTC3 and MicroSD are outside RC1 scope.
 
-```text
-R1=42  G1=41  B1=40
-R2=38  G2=39  B2=37
-A=45   B=36   C=48   D=35   E=21
-LAT=47 OE=14  CLK=2
+## Power
+
+A 64x64 HUB75 panel can require substantially more current than a controller should source through USB. Use a suitably sized 5 V supply and common ground.
+
+## Local hardware overrides
+
+Create a persistent local configuration with:
+
+```bash
+cp src/IDotMatrixUserConfig.example.h src/IDotMatrixUserConfig.h
 ```
 
-The supplied MatrixPortal build already carries this mapping.
-
-## Important power note
-
-A 64x64 HUB75 panel can draw substantially more current than a controller board should supply through USB alone. Use an appropriately sized 5 V supply for the panel and follow safe common-ground wiring practice.
-
-## Filesystem behavior
-
-The emulator stores received media in LittleFS. The MatrixPortal environment uses a project-local 8 MB partition table with a large factory app partition and a LittleFS-compatible data partition.
-
-Do not upload an empty filesystem image during a routine firmware update unless you intentionally want to erase stored emulator media.
+See [[Hardware Configuration]] and [[Compile Time Configuration]].
 
 ## Next steps
 
-Read:
-
-- [[Display and Resolution Model]] for logical versus physical resolution;
-- [[BLE Protocol Overview]] for transport architecture;
-- [[Media Storage]] before testing Carousel or Preset;
-- [[Troubleshooting]] if the app connects but content is not displayed.
+- [[Build Profiles]]
+- [[Display and Resolution Model]]
+- [[Media Storage]]
+- [[Notification Audio]]
+- [[Testing and Qualification]]
+- [[Troubleshooting]]

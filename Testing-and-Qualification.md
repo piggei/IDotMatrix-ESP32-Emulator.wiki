@@ -1,96 +1,75 @@
 # Testing and Qualification
 
-Release `0.5.2 / Build 190` is the current stable baseline.
+## RC1 automated gate
 
-## Hardware-qualified targets
+From the repository root:
 
-### MatrixPortal ESP32-S3 + 64x64 HUB75
+```bash
+python3 tests/run_tests.py
+bash -n update_idotmatrix_emulator.sh
+```
 
-Validated with the official iDotMatrix app across representative BLE control, storage and display paths.
+The final RC1 audit reports **143/143 host regression tests passing** on the supplied source tree.
 
-### ESP32-C3 + 16x16 WS2812
+The release archive must not contain `.pio`, `.pytest_cache`, `__pycache__`, `.pyc`, generated firmware images, or a local `src/IDotMatrixUserConfig.h`.
 
-Validated for the native 16x16 profile and WS2812 output path. The 0.5.2 line additionally qualifies:
+## PlatformIO build gate
 
-- three-wire passive low-level-trigger buzzer module on GPIO3 using the LEDC backend, with HIGH idle level;
-- DS3231 RTC on the shared GPIO1/GPIO2 bus with battery-backed retention, BLE writeback and Clock fallback at cold boot when no persisted Carousel starts;
-- Clock presentation persistence across a full power cycle;
-- external ICM-20689 automatic orientation on the tested shared-I2C configuration.
+Primary publication target:
 
-The DS3231 + gesture-sensor and ICM-20689 + gesture-sensor shared-bus configurations were exercised separately. Simultaneous DS3231 + MPU-family operation requires the accelerometer at `0x69`; this three-device combination is not separately claimed as qualified.
+```bash
+pio run -e waveshare_s3_rgbmatrix_64x64
+```
 
-## Functional qualification
+Full checked-in compile matrix before final promotion:
 
-The release carries forward the qualified runtime paths from 0.5.1:
+```bash
+pio run -e waveshare_s3_rgbmatrix_16x16
+pio run -e waveshare_s3_rgbmatrix_32x32
+pio run -e waveshare_s3_rgbmatrix_64x64
+pio run -e matrixportal_s3_hub75_64
+pio run -e matrixportal_s3_hub75_64_icm20689
+pio run -e esp32c3_ws2812_16
+pio run -e ios_compat_esp32_ws2812_32
+```
 
-- BLE advertising/services and Device Info;
-- time synchronization;
-- screen power and brightness;
-- app-controlled 180-degree rotation;
-- LIS3DH automatic orientation at 0/90/180/270 degrees on MatrixPortal S3;
-- Clock, Countdown, Stopwatch and Scoreboard;
-- TEXT rendering and motion modes;
-- Solid, live Graffiti/DIY, hardware-confirmed 64x64 full-raster Graffiti, static images and GIFs;
-- persistent Device Assets Carousel;
-- volatile Preset/Default playback;
-- Alarm and Program/Schedule multipart media transfers;
-- LEVEL and FFT Audio/Rhythm effects;
-- dedicated audio stream framing;
-- recovery from Audio/Rhythm to normal FA02 commands;
-- TEXT/Preset/Carousel ownership isolation;
-- LittleFS-backed media behavior.
+The iOS profile is diagnostic rather than a main physical-release target, but compiling it protects the checked-in branch from source regressions.
 
-## 0.5.2 qualification additions
+## Waveshare physical smoke gate
 
-### ICM-20689 orientation backend
+1. Confirm BLE discovery and connection from the official app.
+2. Confirm the connection notification sound.
+3. Run Countdown and confirm the completion trill.
+4. Exercise Program/Schedule notification.
+5. Exercise a repeating Alarm and verify stop behavior.
+6. Confirm mixed PNG/GIF/TEXT Carousel playback, including TEXT returning to the next slot.
+7. Replace a Carousel repeatedly and verify there is no spontaneous reboot or `nimble_host` stack-canary.
+8. Interrupt a Carousel replacement before commit and confirm the previous complete bank is recovered after reboot.
+9. Interrupt a Preset replacement by disconnecting BLE and confirm the previous Preset resumes intact.
+10. Short-press BOOT and confirm software reboot.
+11. Hold BOOT >=2 seconds and confirm OTA mode starts only when intentionally requested.
 
-The ICM-20689 backend is hardware-qualified on ESP32-C3 with the I2C bus shared with the gesture sensor. The MatrixPortal external-ICM profile remains a separate, unqualified board/sensor combination. MPU-6050 remains implemented but unqualified.
+## Hardware-qualified RC1 additions
 
-### Passive buzzer
+The 0.6.0 development cycle produced explicit hardware PASS evidence for:
 
-The qualified ESP32-C3 module is a low-level-trigger transistor board. The current firmware holds GPIO3 HIGH while silent and uses LEDC at 2000 Hz only during audible output. This avoids DC bias/heating at rest.
+- Waveshare native HUB75 bring-up;
+- logical 16/32/64 scaling;
+- OTA success and interrupted-upload recovery;
+- GIF staging/cache/prefetch;
+- Carousel transactional recovery;
+- Preset disconnect rollback/resume;
+- static PNG Device Assets and mixed PNG/GIF/TEXT playback;
+- repeated Carousel replacement with 8 KiB NimBLE stack;
+- BOOT short reboot / long OTA behavior;
+- ES8311/I2S speaker notifications.
 
-The ESP32-C3 passive-buzzer configuration on GPIO3 at 2000 Hz is physically qualified. The backend uses LEDC hardware tone generation and keeps BLE/display processing non-blocking.
+## Final promotion
 
-### DS3231 RTC and Clock persistence
+After automated, compile and physical gates pass:
 
-The ESP32-C3 reference assembly has qualified RTC detection, battery-backed retained time, app time-sync writeback and reboot/cold-boot Clock fallback when no persisted Carousel starts. Alarm/Schedule continue to use the common time-source abstraction. When an enabled RTC is unavailable, the firmware retries every 60 seconds by default; a BLE time sync can request an immediate retry, a recovered invalid RTC can be synchronized from software time, and a valid RTC seeds the software clock for temporary I2C-failure fallback.
-
-The last app-selected Clock style, 12/24-hour mode, date visibility and RGB color are stored in NVS and loaded before the boot display policy. A power-cycle test with non-default style/color and 24-hour mode has been exercised successfully on the qualified hardware baseline.
-
-## Explicit exclusions
-
-The following are outside the 0.5.2 release scope:
-
-- complete iOS/RCSP compatibility on the diagnostic classic ESP32 path;
-- password SET/VERIFY;
-- GY-521 / MPU-6050 hardware qualification;
-- MatrixPortal + external ICM-20689 qualification;
-- additional RTC backends;
-- exhaustive qualification of every logical/physical scaling combination.
-
-## Packaging policy
-
-The source package contains no `.pio` output, cache directory, local `IDotMatrixUserConfig.h`, temporary diagnostics or generated firmware binary. Public documentation is maintained in English and current release/build identifiers are `0.5.2 / Build 190`.
-
-## Build verification
-
-The ESP32-C3 on-device smoke tests listed below have been completed. A clean PlatformIO build of every published environment remains the recommended source-to-binary verification step; the packaging environment used for this source release does not provide PlatformIO and therefore does not claim a fresh four-environment build.
-
-## Exact module references
-
-See [[Hardware Modules]] for the photographed peripheral boards and their evidence-based qualification state.
-
-## ESP32-C3 qualification update
-
-The following behaviors have now been confirmed on the physical ESP32-C3 reference build:
-
-- passive three-wire low-level-trigger buzzer on GPIO3, powered at 3.3 V: correct sound output and no appreciable idle heating with the HIGH-idle correction;
-- Alarm operation after app disconnect and board reset;
-- Program/Schedule operation after app disconnect and board reset;
-- persisted Carousel has boot priority over the RTC Clock; removing the Carousel restores RTC Clock boot;
-- Countdown completion buzzer and BLE connection beep;
-- DS3231 hot recovery after temporary unavailability;
-- no persisted Carousel plus unavailable RTC boots with the display off.
-
-These results complete the 0.5.2 ESP32-C3 qualification set for the documented reference configuration.
+1. change public identity `0.6.0-rc.1` → `0.6.0` only;
+2. do not change qualified runtime behavior;
+3. rerun automated tests;
+4. rebuild the publication target;
+5. tag the final tree `v0.6.0`.

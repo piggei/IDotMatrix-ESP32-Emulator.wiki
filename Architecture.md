@@ -16,7 +16,12 @@ protocol / packet dispatch
         +--> device state
         +--> media assembly + CRC32
         +--> automation state
-        +--> LittleFS persistence
+        +--> deferred storage publication
+        |
+        v
+LittleFS authoritative media
+        |
+        +--> optional PSRAM GIF staging/cache/prefetch
         |
         v
 display-mode ownership
@@ -33,50 +38,48 @@ orientation / scaler / physical mapping
 
 ## Display ownership
 
-Only one display mode should own the visible framebuffer at a time. Representative modes include:
+Only one visible mode should own the framebuffer at a time. Representative modes include Solid, live image, Graffiti, GIF, TEXT, effects, Audio/Rhythm, Clock, Countdown, Stopwatch, Scoreboard, Carousel and Preset.
 
-- Solid;
-- RAW/image;
-- Graffiti;
-- GIF;
-- TEXT;
-- procedural effects;
-- Audio/Rhythm;
-- Clock;
-- Countdown;
-- Stopwatch;
-- Scoreboard;
-- Carousel;
-- Preset.
-
-Entering a new live mode stops autonomous players that would otherwise continue repainting the display.
+Autonomous players are stopped or suspended when another mode takes ownership.
 
 ## Logical/physical separation
 
-All feature geometry is authored against the logical iDotMatrix canvas. The final output stage is responsible for orientation and adaptation to the physical matrix. This keeps protocol behavior independent from whether the hardware is 16x16 WS2812 or 64x64 HUB75.
+Protocol geometry is expressed in the logical iDotMatrix canvas. The final output stage adapts it to the attached hardware:
+
+- direct copy when sizes match;
+- nearest-neighbor upscaling;
+- box-average downscaling;
+- orientation transforms after logical rendering.
+
+This allows one physical 64x64 Waveshare panel to expose 16x16, 32x32 or 64x64 logical identities.
 
 ## Persistence model
 
-- Device Assets Carousel — persistent;
-- Alarm/Program media and metadata — persistent where implemented by emulator policy;
-- Preset/Default — volatile;
-- live display state — runtime;
-- time — volatile after BLE synchronization unless the optional DS3231 backend is enabled; a valid RTC persists time across MCU reboot.
+- Device Assets / Carousel: persistent and transactionally replaceable;
+- Alarm and Program/Schedule metadata/media: persistent where documented by emulator policy;
+- Preset/Default: intentionally volatile across reboot but invocation-atomic during replacement;
+- live display state: runtime;
+- software time: runtime unless backed by an enabled RTC;
+- DS3231 time: persistent when the backend is enabled and valid.
 
-## Media safety
+## BLE callback safety boundary
 
-The firmware uses temporary/staging paths and CRC32 validation for media transactions so invalid or incomplete content is not silently promoted to the active asset.
+The `nimble_host` callback is kept as small as practical. Filesystem-heavy final publication is deferred to `loopTask`. This boundary was introduced after stack-canary failures during repeated media replacement and is part of the qualified Waveshare architecture.
 
-## Audio transport separation
+## PSRAM policy
 
-LEVEL/FFT traffic has its own fixed-frame stream assembler. Ordinary FA02 packets keep their LE16 length-based assembler. Keeping these paths separate is a deliberate architectural rule, not merely a parser optimization.
+Waveshare uses PSRAM as an optimization layer for compressed GIF sources and temporary static-image receive buffers. LittleFS remains authoritative. If PSRAM staging/cache/prefetch guards fail, the media path falls back to the filesystem.
+
+## Audio separation
+
+Audio/Rhythm visualization traffic is protocol input data and remains separate from notification output. Notification output can use a GPIO buzzer or the Waveshare ES8311/I2S synthesized backend.
 
 ## Release metadata
 
-The firmware embeds both release and build:
+RC1 embeds:
 
 ```text
-IDOTMATRIX_FW=0.5.2-B190
+IDOTMATRIX_FW=0.6.0-rc.1
 ```
 
-The release identifies the public version while the build identifies the exact source state.
+The internal numeric build is diagnostic only and is not encoded into the app-facing Device Info version fields.

@@ -1,3 +1,1 @@
----
-**iDotMatrix ESP32 Emulator** — release `0.5.2`, build `189`  
-Standalone ESP32 firmware for iDotMatrix BLE protocol emulation. Documentation is maintained in English; protocol claims should distinguish direct observation from emulator policy.
+iDotMatrix ESP32 Emulator · 0.6.0-rc.1 · Standalone firmware · See [[Release 0.6.0 RC1]] and [[Testing and Qualification]].

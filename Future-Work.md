@@ -1,42 +1,51 @@
 # Future Work
 
-Release `0.5.2 / Build 190` is the current stable baseline. The items below are non-blocking research or possible future extensions.
+Baseline: **0.6.0 release-candidate line**.
 
-## Additional orientation sensors
-
-The common automatic-orientation engine, MatrixPortal S3 LIS3DH backend and the tested ESP32-C3 / ICM-20689 shared-I2C path are hardware-qualified. The MPU-6050 compatibility path remains implemented but unqualified. Future sensors should reuse the same normalized X/Y/Z interface, stability logic and `IDOTMATRIX_ACCEL_MOUNT_ROTATION` compensation.
+The items below are intentionally outside the 0.6.0 release boundary. None is required for the qualified hardware/runtime paths documented in `README.md` and `docs/RELEASE-VALIDATION.md`.
 
 ## iOS compatibility research
 
-Continue the isolated classic ESP32 RCSP/handshake investigation only with stronger evidence. If the official iOS app still produces no AE01/RCSP traffic, prefer a BLE capture from an original iDotMatrix connected to an iPhone over further blind probing.
+- Continue the isolated classic-ESP32 RCSP/iOS stimulus experiment only as a separate diagnostic path.
+- If iOS still produces no useful AE01/RCSP traffic, prefer a BLE capture from an original iDotMatrix connected to an iPhone over further blind probing.
+- Keep iOS-only changes isolated from the qualified Android/official-app runtime.
 
 ## Password protocol
 
-Password support remains intentionally disabled until the complete SET/VERIFY transaction and enforcement semantics are established by direct evidence.
+Password support remains intentionally disabled because the complete transaction and enforcement behavior are not fully established.
 
-## Original hardware research
+- Determine the exact SET-password completion exchange expected by the official app.
+- Determine whether authentication enforcement is device-side, app-side or shared.
+- Add runtime password handling only after the complete transaction is supported by direct evidence.
 
-Useful future work includes:
+## OTA hardening
 
-- PCB/enclosure photographs and component identification;
-- exact dimensions and power-path documentation;
-- additional reset-persistence tests;
-- more original-device captures for 64-pixel TEXT variants;
-- more precise sound timing where strict behavioral fidelity is useful.
+The Waveshare maintenance OTA path is hardware-qualified for successful upload, interrupted-upload recovery to the previous firmware and persistence of stored state. Automatic rollback after a fully written but non-bootable image is not claimed.
 
-## Additional hardware
+- Evaluate explicit post-boot validation/rollback only if that additional failure mode needs to be covered.
+- Keep OTA physically triggered and Wi-Fi disabled during normal runtime.
 
-- qualify more logical/physical scaling combinations;
-- validate additional ESP32 boards and panels;
-- qualify additional ICM-20689 board/wiring combinations only where they materially differ from the tested ESP32-C3 shared-I2C setup;
-- evaluate additional RTC backends only when real hardware is available; keep the qualified DS3231 path stable;
-- qualify the supplied GY-521 / MPU-6050 candidate by confirming its runtime `WHO_AM_I` and exercising the implemented MPU-6050 path;
-- add additional sensor backends through the existing abstraction.
-- revisit PSRAM placement only if a real future workload requires it.
+## Original-hardware research
+
+- Complete enclosure/PCB photographs, connector mapping, dimensions and power-path notes for the original 64x64 device.
+- Precisely characterize the original Program buzzer duration if useful for fidelity documentation.
+- Verify which additional original-device settings survive or reset across `03/80` if exact fidelity becomes important.
+- Capture additional original-device TEXT marker/record variants only where stronger protocol evidence is useful.
+
+## Possible platform extensions
+
+- Hardware-qualify the supplied GY-521 / MPU-6050 candidate by confirming runtime `WHO_AM_I` and exercising the existing MPU-6050 orientation path.
+- Hardware-qualify the MatrixPortal + external ICM-20689 profile if that exact combination is needed.
+- Add further accelerometer backends only through the normalized X/Y/Z interface and common orientation engine.
+- Evaluate additional RTC backends only when real hardware is available; keep the qualified DS3231 path unchanged unless new evidence requires it.
+- Evaluate the Waveshare on-board PCF85063 RTC, QMI8658 IMU, SHTC3 and MicroSD as separate features.
+- Qualify additional logical/physical scaling combinations when matching hardware is available.
+- Extend PSRAM placement only when measured benefit and reserve policy justify it.
+- Continue moving heavyweight work out of latency-sensitive BLE callbacks only when profiling identifies a concrete need.
 
 ## Documentation discipline
 
-- keep public documentation in English;
-- keep release and build identifiers separate;
-- preserve raw captures as evidence;
-- distinguish original-device observations, emulator policy and inference.
+- Keep user-facing documentation in English.
+- Keep internal engineering revision identifiers out of public release documentation.
+- Treat raw captures as evidence; do not rewrite packet bytes to fit a later interpretation.
+- Distinguish direct original-hardware observations, emulator policy and inference.

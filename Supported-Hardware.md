@@ -1,55 +1,87 @@
 # Supported Hardware
 
-The emulator separates **controller support**, **matrix support** and **tested combinations**.
-
-A board or panel appearing in the catalog does not imply that every possible combination has been hardware-qualified.
-
-## Support states
+## Qualification terminology
 
 | Status | Meaning |
-|---|---|
-| **Qualified** | End-to-end physical validation across representative BLE, display, storage and runtime behavior. |
-| **Validated** | Core functionality has been tested successfully on real hardware. |
-| **Simulated** | The software/rendering path has been exercised without that exact physical combination. |
-| **Experimental** | Expected to work or under investigation, but not release-qualified. |
-| **Community reported** | Reported by another user; not yet reproduced by the project. |
-| **Unsupported** | Known to be incompatible or intentionally outside the current architecture. |
+| --- | --- |
+| **Hardware-qualified** | Explicitly tested on physical hardware for the documented path. |
+| **Implemented** | Code exists and host/static tests may pass, but the exact hardware combination is not claimed as qualified. |
+| **Deferred** | Deliberately outside the current release scope. |
 
-## Current qualified combinations
+## Waveshare ESP32-S3 RGB Matrix
 
-- Adafruit MatrixPortal ESP32-S3 + 64x64 HUB75 — **Qualified**
-- ESP32-C3 + 16x16 WS2812 — **Qualified**
+Primary high-memory RC1 target:
 
-Classic ESP32 + WS2812 remains architecturally supported and useful for diagnostics, but the iOS-specific profile is not part of the 0.5.2 RC qualification gate.
+- ESP32-S3-N32R16;
+- 32 MB flash;
+- 16 MB PSRAM;
+- physical 64x64 HUB75 panel;
+- logical 16x16, 32x32 and 64x64 profiles;
+- NimBLE-Arduino with 8 KiB host-task stack;
+- dual-slot maintenance OTA;
+- LittleFS media storage;
+- guarded PSRAM GIF staging/cache/prefetch;
+- synthesized ES8311/I2S notification audio.
 
-## Hardware catalog
+Reference HUB75 mapping:
 
-- [[Controller Boards]]
-- [[LED Matrices]]
-- [[Peripherals]]
-- [[Hardware Modules]]
-- [[Tested Combinations]]
+```text
+R1=4   G1=5   B1=6
+R2=7   G2=15  B2=16
+A=18   B=8    C=3    D=42   E=9
+LAT=40 OE=2   CLK=41
+```
 
-## What qualification means here
+Hardware qualification includes:
 
-A target is not considered supported merely because it compiles or boots. Qualification requires real-hardware exercise of the relevant output path, BLE interaction, storage behavior and representative display modes.
+- stable HUB75 and BLE operation;
+- 16→64, 32→64 and 64→64 logical scaling;
+- maintenance OTA and interrupted-upload recovery;
+- GIF PSRAM staging, cache and one-item prefetch;
+- transactional Carousel replacement and boot rollback;
+- atomic Preset replacement and disconnect recovery;
+- static Device Assets image support, including 64x64 RGBA PNG;
+- mixed PNG/GIF/TEXT Carousel playback;
+- repeated Carousel replacement with the 8 KiB NimBLE stack;
+- short BOOT press software reboot;
+- ES8311 speaker initialization and synthesized connection/Countdown/Schedule/Alarm notifications.
 
-## Reporting another configuration
+The on-board PCF85063 RTC, QMI8658 IMU, SHTC3 and MicroSD are **deferred** in RC1.
 
-Successful and unsuccessful reports are both useful. See [[Hardware Compatibility Report]] and include exact board, matrix, power, firmware release/build and PlatformIO environment whenever possible.
+## Adafruit MatrixPortal ESP32-S3 + 64x64 HUB75
 
-## External orientation sensor support
+Established qualified large-panel target:
 
-The ICM-20689 backend is hardware-qualified on the tested ESP32-C3 configuration with the I2C bus shared with the gesture sensor. The `matrixportal_s3_hub75_64_icm20689` environment provides the same backend on MatrixPortal for external-sensor builds, but that specific board/sensor combination has not been separately qualified. MPU-6050 compatibility is implemented but remains unqualified. A supplied GY-521 seller reference is documented as the current MPU-6050 candidate; runtime `WHO_AM_I` remains authoritative.
+- ESP32-S3;
+- 8 MB flash / 2 MB PSRAM;
+- physical and logical 64x64;
+- LittleFS;
+- `ESP32-HUB75-MatrixPanel-DMA`;
+- on-board LIS3DH automatic orientation.
 
-## Local hardware overrides
+Reference environment: `matrixportal_s3_hub75_64`.
 
-An optional local hardware configuration lets external sensor pins, address, backend and mount rotation be changed without editing tracked source or `platformio.ini`. See [[Hardware Configuration]].
+## ESP32-C3 + 16x16 WS2812
 
-## DS3231 RTC
+Hardware-qualified native 16x16 target:
 
-The ESP32-C3 reference profile supports a DS3231 on the shared GPIO1/GPIO2 I2C bus. The backend is hardware-qualified on the ESP32-C3 reference assembly. Battery-backed retention, BLE time synchronization/writeback and cold boot into Clock when no persisted Carousel starts have been validated. The firmware retries a configured but unavailable RTC every 60 seconds by default.
+- ESP32-C3 SuperMini/reference C3 board;
+- WS2812 data GPIO4;
+- passive low-level-trigger buzzer GPIO3 / 2000 Hz;
+- shared I2C SDA GPIO1 / SCL GPIO2;
+- DS3231 at `0x68` with BLE time writeback and runtime recovery;
+- Alarm and Program/Schedule persistence after app disconnect/reset;
+- Carousel boot priority and RTC Clock fallback;
+- ICM-20689 orientation backend validated on the controller family.
 
-## Exact module references
+Reference environment: `esp32c3_ws2812_16`.
 
-Reference photos and vendor-supplied module details are collected in [[Hardware Modules]].
+## MatrixPortal + external ICM-20689
+
+Environment `matrixportal_s3_hub75_64_icm20689` is provided. The ICM-20689 backend is qualified on ESP32-C3, but this exact MatrixPortal + external sensor combination is **implemented, not separately hardware-qualified**.
+
+## Classic ESP32 + WS2812
+
+The architecture retains classic ESP32/WS2812 support. `ios_compat_esp32_ws2812_32` is a diagnostic compatibility profile and not part of the main RC physical gate.
+
+See [[Hardware Modules]], [[Tested Combinations]], [[Build Profiles]] and [[Compile Time Configuration]].

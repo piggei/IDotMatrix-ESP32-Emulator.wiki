@@ -1,31 +1,37 @@
-**iDotMatrix ESP32 Emulator 0.5.2 / B190**
+**iDotMatrix ESP32 Emulator 0.6.0-rc.1**
 
 - [[Home]]
-- [[Getting Started]]
+- **Release**
+  - [[Release 0.6.0 RC1]]
+  - [[0.6.0 Engineering Notes]]
+  - [[Testing and Qualification]]
+  - [[Development History]]
+  - [[Future Work]]
+- **Build & configuration**
+  - [[Getting Started]]
+  - [[Build Profiles]]
+  - [[Compile Time Configuration]]
+  - [[Hardware Configuration]]
+  - [[OTA Firmware Update]]
 - **Hardware**
   - [[Supported Hardware]]
-  - [[Hardware Modules]]
   - [[Controller Boards]]
   - [[LED Matrices]]
   - [[Peripherals]]
+  - [[Hardware Modules]]
   - [[Tested Combinations]]
   - [[Hardware Compatibility Report]]
-  - [[Hardware Configuration]]
-- **Firmware**
-  - [[Display and Resolution Model]]
-  - [[Orientation Sensor]]
-  - [[Display Modes]]
+- **Runtime architecture**
   - [[Architecture]]
-  - [[Build Profiles]]
+  - [[Display and Resolution Model]]
+  - [[Display Modes]]
   - [[Media Storage]]
-  - [[Audio and Rhythm]]
-  - [[Text and Fonts]]
+  - [[Notification Audio]]
+  - [[Orientation Sensor]]
 - **Protocol**
   - [[BLE Protocol Overview]]
   - [[Protocol Reference]]
   - [[Original Hardware Reference]]
-- **Project**
-  - [[Testing and Qualification]]
-  - [[Troubleshooting]]
-  - [[Development History]]
-  - [[Future Work]]
+  - [[Text and Fonts]]
+  - [[Audio and Rhythm]]
+- [[Troubleshooting]]

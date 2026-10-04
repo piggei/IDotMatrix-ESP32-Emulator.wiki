@@ -42,7 +42,7 @@ This architecture prevents protocol parsing and individual visual features from 
 
 A 16x16 app profile can be displayed on a 64x64 HUB75 panel without rewriting each effect. Conversely, larger logical content can be reduced for a smaller test panel.
 
-The strongest release qualification covers native 64x64 on HUB75 and native 16x16 on WS2812. Other combinations are supported by the architecture but are not all separately hardware-qualified.
+Hardware qualification covers native MatrixPortal 64x64 HUB75, native ESP32-C3 16x16 WS2812, and the Waveshare 16x16→64x64, 32x32→64x64 and 64x64→64x64 paths. Other combinations remain architecture-supported but are not automatically claimed as qualified.
 
 ## Rotation
 
