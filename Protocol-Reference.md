@@ -1,6 +1,6 @@
 # Protocol Reference
 
-This Wiki page summarizes the protocol areas implemented by **iDotMatrix ESP32 Emulator 0.6.0-rc.1**. The repository `PROTOCOL.md` remains the detailed capture-driven reference.
+This Wiki page summarizes the protocol areas implemented by **iDotMatrix ESP32 Emulator 0.6.0**. The repository `PROTOCOL.md` remains the detailed capture-driven reference.
 
 The project distinguishes between:
 
@@ -30,10 +30,10 @@ Implemented `SCREEN_TYPE` values:
 04 = 64x64
 ```
 
-RC1 runtime signature:
+Runtime signature:
 
 ```text
-IDOTMATRIX_FW=0.6.0-rc.1
+IDOTMATRIX_FW=0.6.0
 ```
 
 The internal build number is not part of the app-facing Device Info version fields.
@@ -61,7 +61,7 @@ The normal Bulk family carries GIF, static image and TEXT objects with total-siz
 
 Current media interpretation:
 
-| Type | RC1 meaning |
+| Type | Meaning |
 | ---: | --- |
 | `0x01` | GIF |
 | `0x02` | static IMAGE container: exact logical RGB24 or PNG |
@@ -93,7 +93,7 @@ The settle timeout is emulator policy, not a decoded protocol field.
 
 ## Preset / Default
 
-Preset uses volatile slots `14..19`. Replacement is invocation-atomic in RC1: candidate files are staged, validated and published only when the activation command arrives. BLE disconnect can discard the candidate and resume the previous active bank.
+Preset uses volatile slots `14..19`. Replacement is invocation-atomic in 0.6.0: candidate files are staged, validated and published only when the activation command arrives. BLE disconnect can discard the candidate and resume the previous active bank.
 
 ## Graffiti
 

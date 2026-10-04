@@ -8,7 +8,7 @@ The phone/app sends already-derived visualization values over BLE.
 
 LEVEL uses a fixed 6-byte frame and one global level value.
 
-The current RC retains five LEVEL effects. Current validated artwork includes the dynamic dancer, moving perimeter pattern and animated face variants.
+The current release retains five LEVEL effects. Current validated artwork includes the dynamic dancer, moving perimeter pattern and animated face variants.
 
 LEVEL effects react to fresh packets. Effects that depend on packet activity freeze naturally when no new sample arrives rather than inventing local audio motion.
 
@@ -46,7 +46,7 @@ When a recognized ordinary FA02 command begins after audio traffic, the audio st
 
 ## Qualification
 
-LEVEL and FFT rendering plus the dedicated audio transport path were hardware validated on the MatrixPortal S3 / 64x64 reference target and remain part of the RC1 regression boundary.
+LEVEL and FFT rendering plus the dedicated audio transport path were hardware validated on the MatrixPortal S3 / 64x64 reference target and remain part of the 0.6.0 regression boundary.
 
 
 Audio/Rhythm visualization input is separate from notification output. For GPIO buzzer and Waveshare ES8311/I2S notification sound, see [[Notification Audio]].

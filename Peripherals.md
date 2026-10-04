@@ -4,7 +4,7 @@
 
 DS3231 is the current hardware-qualified external RTC backend. On the ESP32-C3 reference profile it shares SDA GPIO1 / SCL GPIO2, uses fixed address `0x68`, accepts BLE time writeback and retries detection at runtime.
 
-The Waveshare on-board PCF85063 is deliberately **not** enabled or claimed in RC1.
+The Waveshare on-board PCF85063 is deliberately **not** enabled or claimed in 0.6.0.
 
 ## Orientation sensors
 
@@ -25,7 +25,7 @@ The on-board ES8311 + amplifier path is hardware-qualified for synthesized notif
 
 ## Deferred Waveshare peripherals
 
-The following onboard devices are outside RC1 scope:
+The following onboard devices are outside the 0.6.0 scope:
 
 - PCF85063 RTC;
 - QMI8658 IMU;

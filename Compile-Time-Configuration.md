@@ -1,6 +1,6 @@
 # Compile Time Configuration
 
-This page collects the supported compile-time configuration controls for iDotMatrix ESP32 Emulator `0.6.0-rc.1` in one place.
+This page collects the supported compile-time configuration controls for iDotMatrix ESP32 Emulator `0.6.0` in one place.
 
 For normal builds, select the closest checked-in PlatformIO environment first. Use `src/IDotMatrixUserConfig.h` only for hardware-specific overrides that should survive repository updates. Advanced media/performance flags are normally managed in `platformio.ini` and should be changed only when deliberately re-qualifying a target.
 
@@ -24,7 +24,7 @@ The local file is ignored by Git, excluded from release packages and preserved b
 
 These options are normally profile-owned rather than local user overrides.
 
-| Macro | Meaning | RC1 profile values |
+| Macro | Meaning | Profile values |
 | --- | --- | --- |
 | `DISPLAY_BACKEND` | Physical output backend | HUB75 or WS2812/FastLED |
 | `IDOTMATRIX_SCREEN_TYPE` | Logical identity exposed to the app | `1` = 16x16, `3` = 32x32, `4` = 64x64 |
@@ -98,7 +98,7 @@ The qualified ESP32-C3 module uses `PASSIVE`, GPIO3, 2000 Hz and `IDOTMATRIX_BUZ
 
 The Waveshare profiles enable the codec backend by default. Tones are synthesized at runtime; no WAV/PCM files are stored.
 
-| Macro | RC1 default | Meaning |
+| Macro | Default | Meaning |
 | --- | ---: | --- |
 | `IDOTMATRIX_AUDIO_CODEC_ENABLED` | `1` on Waveshare, otherwise `0` | Enable codec backend |
 | `IDOTMATRIX_AUDIO_CODEC_I2C_ADDRESS` | `0x18` | ES8311 control address |
@@ -115,7 +115,7 @@ Changing the pin map is intended for custom hardware; the values above are the h
 
 ## OTA maintenance
 
-| Macro | RC1 default/policy | Meaning |
+| Macro | Default/policy | Meaning |
 | --- | --- | --- |
 | `IDOTMATRIX_OTA_ENABLED` | `1` on Waveshare, otherwise `0` | Compile maintenance OTA support |
 | `IDOTMATRIX_OTA_TRIGGER_PIN` | GPIO0 on Waveshare | Physical trigger |
@@ -124,13 +124,13 @@ Changing the pin map is intended for custom hardware; the values above are the h
 | `IDOTMATRIX_OTA_TRIGGER_DEBOUNCE_MS` | `40UL` | BOOT-button debounce |
 | `IDOTMATRIX_OTA_AP_PASSWORD` | `"idotmatrix"` | Temporary maintenance AP password; minimum 8 characters |
 
-On RC1 Waveshare profiles, a short BOOT press after normal startup requests a software reboot; holding the button for at least two seconds starts OTA maintenance. GPIO0 remains an ESP32 boot strap, so do not hold it low during reset/power-up unless deliberately entering the ROM boot mode.
+On Waveshare profiles, a short BOOT press after normal startup requests a software reboot; holding the button for at least two seconds starts OTA maintenance. GPIO0 remains an ESP32 boot strap, so do not hold it low during reset/power-up unless deliberately entering the ROM boot mode.
 
 ## Waveshare media / PSRAM policy
 
 These are advanced profile-level controls. The checked-in Waveshare values are hardware-qualified as a set.
 
-| Macro | Waveshare RC1 value | Meaning |
+| Macro | Waveshare value | Meaning |
 | --- | ---: | --- |
 | `IDOTMATRIX_MEMORY_TELEMETRY` | `1` | Structured `[MEM]` / `[LAT]` qualification telemetry |
 | `IDOTMATRIX_GIF_PSRAM_STAGE_MAX_BYTES` | `2097152UL` | Maximum compressed GIF eligible for transient whole-file PSRAM staging |
@@ -153,13 +153,13 @@ IDOTMATRIX_USE_NIMBLE=1
 MYNEWT_VAL_NIMBLE_HOST_TASK_STACK_SIZE=8192
 ```
 
-The 8 KiB host-task stack is part of the hardware-qualified repeated-Carousel replacement configuration. Do not reduce it on Waveshare without repeating the relevant stress test. Non-Waveshare environments intentionally do not inherit this override.
+The 8 KiB host-task stack is retained as Waveshare headroom, but stack size is not the sole safety boundary. Persistent Carousel GIF/IMAGE/TEXT receive is buffered in PSRAM and filesystem publication is moved to `loopTask`. Do not reduce the stack or change this ownership boundary without repeating the relevant stress test. Non-Waveshare environments intentionally do not inherit this override.
 
 ## Internal diagnostic switches
 
 The main translation unit also contains narrow protocol/debug switches such as `PNG_DIAG_SERIAL`, `TEXT_PROTOCOL_DEBUG`, `BULK_PROTOCOL_DEBUG`, `GRAFFITI_PROTOCOL_DEBUG`, `PRESET_PROTOCOL_DEBUG`, `CAROUSEL_PROTOCOL_DEBUG` and `DEVICE_INFO_PROTOCOL_DEBUG`.
 
-They are intentionally disabled in RC1 and are **not** treated as stable user-facing configuration API. Enable them only for targeted protocol investigation and do not publish a release with verbose tracing accidentally enabled.
+They are intentionally disabled in the release and are **not** treated as stable user-facing configuration API. Enable them only for targeted protocol investigation and do not publish a release with verbose tracing accidentally enabled.
 
 ## Recommended change policy
 

@@ -1,4 +1,4 @@
-# iDotMatrix ESP32 Emulator 0.6.0-rc.1
+# iDotMatrix ESP32 Emulator 0.6.0
 
 Welcome to the Wiki for the **iDotMatrix ESP32 Emulator**.
 
@@ -8,11 +8,11 @@ The project is standalone ESP32 firmware that emulates an iDotMatrix BLE display
   <img src="images/idotmatrix-esp32-demo.jpg" alt="iDotMatrix ESP32 Emulator" width="700">
 </p>
 
-Current publication candidate:
+Current release:
 
 ```text
-Release: 0.6.0-rc.1
-Firmware signature: IDOTMATRIX_FW=0.6.0-rc.1
+Release: 0.6.0
+Firmware signature: IDOTMATRIX_FW=0.6.0
 Primary target: Waveshare ESP32-S3 RGB Matrix / 64x64 HUB75
 ```
 
@@ -29,16 +29,16 @@ The 0.6.0 line extends the mature standalone emulator with:
 - static Device Assets images, including the official-app-observed 64x64 RGBA PNG representation;
 - hardware-qualified mixed PNG/GIF/TEXT Carousel playback;
 - an 8-second Device Assets settle window for the long inter-item pauses observed from the official app;
-- an 8 KiB NimBLE host-task stack on Waveshare for repeated Carousel replacement stability;
+- an 8 KiB NimBLE host-task stack plus PSRAM-buffered persistent Carousel receive on Waveshare;
 - short BOOT press = software reboot, long BOOT hold = OTA maintenance;
 - synthesized ES8311/I2S speaker notifications on Waveshare, with no stored WAV/PCM samples.
 
-See [[Release 0.6.0 RC1]] for the RC summary and [[0.6.0 Engineering Notes]] for the problems encountered and the final design decisions.
+See [[Release 0.6.0]] for the release summary and [[0.6.0 Engineering Notes]] for the problems encountered and the final design decisions.
 
 ## Start here
 
 - [[Getting Started]] — build, flash and connect the official app.
-- [[Release 0.6.0 RC1]] — release highlights, qualification state and exclusions.
+- [[Release 0.6.0]] — release highlights, qualification state and exclusions.
 - [[0.6.0 Engineering Notes]] — major problems found during development and how they were resolved.
 - [[Supported Hardware]] — boards, displays and qualification policy.
 - [[Build Profiles]] — checked-in PlatformIO environments and toolchains.
@@ -47,10 +47,10 @@ See [[Release 0.6.0 RC1]] for the RC summary and [[0.6.0 Engineering Notes]] for
 - [[Media Storage]] — LittleFS, PSRAM media policy and transactional replacement.
 - [[OTA Firmware Update]] — Waveshare BOOT-triggered maintenance OTA.
 - [[Notification Audio]] — GPIO buzzer and Waveshare ES8311/I2S notification backends.
-- [[Testing and Qualification]] — RC validation and physical smoke gates.
+- [[Testing and Qualification]] — release validation and physical smoke gates.
 - [[Protocol Reference]] — implemented protocol families and current confidence boundaries.
 - [[Future Work]] — non-blocking work outside the 0.6.0 release boundary.
 
 ## Release status
 
-`0.6.0-rc.1` is a release candidate, not a development snapshot. The public Wiki describes the RC behavior and consolidated engineering lessons rather than listing every internal development build.
+`0.6.0` is the stable release. The public Wiki describes the released behavior and consolidated engineering lessons rather than listing internal development builds.

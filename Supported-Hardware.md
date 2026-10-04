@@ -10,7 +10,7 @@
 
 ## Waveshare ESP32-S3 RGB Matrix
 
-Primary high-memory RC1 target:
+Primary high-memory target:
 
 - ESP32-S3-N32R16;
 - 32 MB flash;
@@ -42,11 +42,11 @@ Hardware qualification includes:
 - atomic Preset replacement and disconnect recovery;
 - static Device Assets image support, including 64x64 RGBA PNG;
 - mixed PNG/GIF/TEXT Carousel playback;
-- repeated Carousel replacement with the 8 KiB NimBLE stack;
+- 8 KiB NimBLE stack retained as headroom; persistent Carousel GIF/IMAGE/TEXT filesystem receive work is moved off `nimble_host`; repeated-replacement hardware qualification passed;
 - short BOOT press software reboot;
 - ES8311 speaker initialization and synthesized connection/Countdown/Schedule/Alarm notifications.
 
-The on-board PCF85063 RTC, QMI8658 IMU, SHTC3 and MicroSD are **deferred** in RC1.
+The on-board PCF85063 RTC, QMI8658 IMU, SHTC3 and MicroSD are **deferred** in 0.6.0.
 
 ## Adafruit MatrixPortal ESP32-S3 + 64x64 HUB75
 
@@ -82,6 +82,6 @@ Environment `matrixportal_s3_hub75_64_icm20689` is provided. The ICM-20689 backe
 
 ## Classic ESP32 + WS2812
 
-The architecture retains classic ESP32/WS2812 support. `ios_compat_esp32_ws2812_32` is a diagnostic compatibility profile and not part of the main RC physical gate.
+The architecture retains classic ESP32/WS2812 support. `ios_compat_esp32_ws2812_32` is a diagnostic compatibility profile and not part of the main physical gate.
 
 See [[Hardware Modules]], [[Tested Combinations]], [[Build Profiles]] and [[Compile Time Configuration]].

@@ -2,9 +2,9 @@
 
 ## Waveshare ESP32-S3 RGB Matrix
 
-> **Project status:** Primary RC1 target / hardware-qualified
+> **Project status:** Primary 0.6.0 target / hardware-qualified
 
-| Item | RC1 value |
+| Item | 0.6.0 value |
 | --- | --- |
 | MCU | ESP32-S3-N32R16 |
 | Flash | 32 MB |

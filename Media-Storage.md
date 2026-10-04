@@ -17,7 +17,9 @@ Whole-bank replacement is crash-recoverable. The emulator records a small transa
 
 ### Upload settle window
 
-No explicit end-of-bank protocol frame has been observed. A valid official-app push paused for about 3.8 seconds between items, so RC1 waits **8 seconds** of upload inactivity before publishing the completed bank. This timeout is emulator policy, not a wire-protocol field.
+No explicit end-of-bank protocol frame has been observed. A valid official-app push paused for about 3.8 seconds between items, so 0.6.0 waits **8 seconds** of upload inactivity before publishing the completed bank. This timeout is emulator policy, not a wire-protocol field.
+
+Starting a Device Assets bank replacement establishes Carousel view intent. After the bank reaches commit and the settle boundary expires, an active Preset/Default owner is stopped and playback starts from the first valid Carousel slot. A later explicit Assets-view command is preserved rather than overwritten by the deferred setup.
 
 ## Preset / Default bank
 
@@ -46,6 +48,6 @@ The cache stores compressed GIF sources, not decoded frames. If staging/cache gu
 
 ## BLE callback safety
 
-Filesystem-heavy final publication is deferred away from `nimble_host`. This boundary is important: direct LittleFS work in the BLE callback was previously associated with stack-canary failures during stress testing. Static type-2 PNG receive handling follows the same rule.
+On Waveshare, the complete persistent Carousel asset (GIF, IMAGE/PNG/RGB24 or TEXT) is first buffered in PSRAM. LittleFS open/write/final publication then runs on `loopTask`, keeping persistent filesystem activity out of the BLE callback.
 
 See [[0.6.0 Engineering Notes]], [[Compile Time Configuration]] and [[Testing and Qualification]].

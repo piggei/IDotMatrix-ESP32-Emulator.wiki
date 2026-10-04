@@ -1,8 +1,8 @@
-**iDotMatrix ESP32 Emulator 0.6.0-rc.1**
+**iDotMatrix ESP32 Emulator 0.6.0**
 
 - [[Home]]
 - **Release**
-  - [[Release 0.6.0 RC1]]
+  - [[Release 0.6.0]]
   - [[0.6.0 Engineering Notes]]
   - [[Testing and Qualification]]
   - [[Development History]]

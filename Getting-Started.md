@@ -1,12 +1,12 @@
 # Getting Started
 
-This page describes the recommended installation path for **iDotMatrix ESP32 Emulator 0.6.0-rc.1**.
+This page describes the recommended installation path for **iDotMatrix ESP32 Emulator 0.6.0**.
 
 ## Choose a target
 
 ### Waveshare ESP32-S3 RGB Matrix + 64x64 HUB75
 
-Primary/default RC1 target:
+Primary/default 0.6.0 target:
 
 ```text
 waveshare_s3_rgbmatrix_64x64
@@ -48,7 +48,7 @@ Install:
 
 PlatformIO is recommended because `platformio.ini` pins the required board/toolchain/library policy.
 
-## Build the default RC1 target
+## Build the default target
 
 ```bash
 pio run -e waveshare_s3_rgbmatrix_64x64
@@ -86,7 +86,7 @@ After the initial flash, the Waveshare target also supports [[OTA Firmware Updat
 - A short BOOT press after startup performs a software reboot.
 - Holding BOOT for at least two seconds starts OTA maintenance.
 - Do not hold GPIO0 low during reset unless deliberately entering bootloader mode.
-- The board's PCF85063, QMI8658, SHTC3 and MicroSD are outside RC1 scope.
+- The board's PCF85063, QMI8658, SHTC3 and MicroSD are outside the 0.6.0 scope.
 
 ## Power
 

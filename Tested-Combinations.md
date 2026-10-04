@@ -13,7 +13,7 @@ This page lists complete hardware combinations and feature paths explicitly exer
 | Logical profiles | 16x16, 32x32, 64x64 |
 | Status | **Qualified** |
 
-Qualified RC1 paths include:
+Qualified 0.6.0 paths include:
 
 - native HUB75 output and BLE;
 - all three logical scaling profiles;
@@ -22,7 +22,7 @@ Qualified RC1 paths include:
 - transactional Carousel replacement and boot rollback;
 - atomic Preset replacement with disconnect recovery;
 - static PNG Device Assets and mixed PNG/GIF/TEXT Carousel playback;
-- repeated Carousel replacement with 8 KiB NimBLE host stack;
+- repeated Carousel replacement: **PASS** with PSRAM-buffered persistent receive; three consecutive complete replacements committed and played without reboot or `nimble_host` stack-canary;
 - BOOT short reboot / long OTA behavior;
 - ES8311/I2S notification audio.
 
@@ -63,4 +63,4 @@ The environment exists, but the exact combination remains **implemented / not se
 
 ## Classic ESP32 iOS diagnostic profile
 
-`ios_compat_esp32_ws2812_32` is retained for protocol research. It is not part of the main RC physical gate.
+`ios_compat_esp32_ws2812_32` is retained for protocol research. It is not part of the main physical gate.

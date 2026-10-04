@@ -1,6 +1,6 @@
 # Notification Audio
 
-RC1 has two notification-output families: GPIO buzzer and Waveshare ES8311/I2S synthesized audio. Both reuse the same non-blocking event state machine.
+0.6.0 has two notification-output families: GPIO buzzer and Waveshare ES8311/I2S synthesized audio. Both reuse the same non-blocking event state machine.
 
 ## Notification events
 

@@ -76,10 +76,10 @@ Audio/Rhythm visualization traffic is protocol input data and remains separate f
 
 ## Release metadata
 
-RC1 embeds:
+0.6.0 embeds:
 
 ```text
-IDOTMATRIX_FW=0.6.0-rc.1
+IDOTMATRIX_FW=0.6.0
 ```
 
 The internal numeric build is diagnostic only and is not encoded into the app-facing Device Info version fields.

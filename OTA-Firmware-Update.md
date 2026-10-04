@@ -1,6 +1,6 @@
 # OTA Firmware Update
 
-OTA maintenance is available in `0.6.0-rc.1` on the three Waveshare ESP32-S3 RGB Matrix profiles.
+OTA maintenance is available in `0.6.0` on the three Waveshare ESP32-S3 RGB Matrix profiles.
 
 The feature is deliberately physical-triggered: Wi-Fi stays off during normal emulator operation.
 
@@ -56,4 +56,4 @@ Physical testing has confirmed:
 - short BOOT press software reboot;
 - Wi-Fi is not started during ordinary operation.
 
-RC1 does **not** claim automatic rollback after an image is completely written and selected but then fails later during boot. That remains future work.
+0.6.0 does **not** claim automatic rollback after an image is completely written and selected but then fails later during boot. That remains future work.

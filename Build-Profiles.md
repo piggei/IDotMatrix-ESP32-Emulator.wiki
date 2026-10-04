@@ -1,6 +1,6 @@
 # Build Profiles
 
-PlatformIO is the recommended reproducible build system for `0.6.0-rc.1`.
+PlatformIO is the recommended reproducible build system for `0.6.0`.
 
 ## Checked-in environments
 
@@ -8,7 +8,7 @@ PlatformIO is the recommended reproducible build system for `0.6.0-rc.1`.
 | --- | --- | --- | --- |
 | `waveshare_s3_rgbmatrix_16x16` | 16x16 | Waveshare 64x64 HUB75 | hardware-qualified scaling profile |
 | `waveshare_s3_rgbmatrix_32x32` | 32x32 | Waveshare 64x64 HUB75 | hardware-qualified scaling profile |
-| `waveshare_s3_rgbmatrix_64x64` | 64x64 | Waveshare 64x64 HUB75 | primary/default RC1 target |
+| `waveshare_s3_rgbmatrix_64x64` | 64x64 | Waveshare 64x64 HUB75 | primary/default 0.6.0 target |
 | `matrixportal_s3_hub75_64` | 64x64 | MatrixPortal 64x64 HUB75 | established qualified target |
 | `matrixportal_s3_hub75_64_icm20689` | 64x64 | MatrixPortal 64x64 HUB75 | external-sensor variant; combination not separately qualified |
 | `esp32c3_ws2812_16` | 16x16 | 16x16 WS2812 | qualified C3/RTC/buzzer target |
